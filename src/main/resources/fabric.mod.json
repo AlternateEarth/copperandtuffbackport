@@ -3,7 +3,7 @@
   "id": "copperandtuffbackport",
   "version": "${version}",
   "name": "Copper and Tuff Backport",
-  "description": "Backport of 1.21 Copper & Tuff features",
+  "description": "${description}",
   "authors": ["Xanthian", "kylelaverty"],
   "contact": {
     "repo": "https://github.com/AlternateEarth/CopperandTuffBackport",

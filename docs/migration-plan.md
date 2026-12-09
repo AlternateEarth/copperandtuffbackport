@@ -128,9 +128,9 @@ Verify: `./gradlew build` (both targets) — passes. Still to do, real-install t
 
 Verify: full `./gradlew build` (all four targets) passes, both datagen runs are reproducible, and the 1.21.1 jars contain no 1.21-vanilla classes or assets and no model/texture references to missing files. Still to do, real-install: 1.21.1-neoforge (`runClient` or Prism; not tried yet) and 1.21.1-fabric via `deployToPrism`: every block, oxidation over time, axe scrape/wax-off, honeycomb waxing, creative tabs, armor/horse armor textures and protection, copper tools mining iron ore, loot. Then open a 1.20.1 world containing every block on 1.21.1-neoforge and check the aliases.
 
-## 7. Phase 4 — CI, release, docs
+## 7. Phase 4 — CI, release, docs — done
 
-1. Copy EIF's three workflows + `build-mod` action; change the artifact name to `copper-and-tuff-backport-…` and paths to `versions/*/build/libs/*.jar`; `MODRINTH_ID: Cl2pHhNx`; keep `**/assets/modrinth/**` in `paths-ignore`.
+1. Copy EIF's three workflows + `build-mod` action; change the artifact name to `copper-and-tuff-backport-…` and paths to `versions/*/build/libs/*.jar`; `MODRINTH_ID: Cl2pHhNx`; keep the Modrinth images out of CI triggers (`paths-ignore`).
    `verify-datagen` runs one datagen per format group (e.g. `:1.20.1-fabric:runDatagen`, `:1.21.1-fabric:runDatagen`), never `chiseledDatagen` (EIF documents a race with parallel runs).
 2. Release: tag check reads `mod.version`; CHANGELOG section check; `./gradlew publishMods`; `gh release create` with all jars. Drop `mc-publish`.
 3. Docs:
@@ -140,6 +140,15 @@ Verify: full `./gradlew build` (all four targets) passes, both datagen runs are 
    - Move `assets/` Modrinth images to `modrinth/assets/` to match.
 4. `CHANGELOG.md` entry for the release, written for players (new loaders/versions, what is not on 1.21.1 and why, world-upgrade note).
 
+Done:
+- Workflows and the `build-mod` action match EIF's; `release-tag.yml` has `MODRINTH_ID: Cl2pHhNx` and a release title for this mod. The push/PR workflows ignore `**.md` and `modrinth/**`.
+- **`DO_PUBLISH` is inverted.** Stonecraft passes the env var straight to mod-publish-plugin's `dryRun` (default `"true"`), so `DO_PUBLISH: "false"` is what really uploads (checked with `javap` on Stonecraft's `PublishingKt`, and with a local `./gradlew publishMods`, which printed "Dry run publishModrinth" for all four jars). EIF's workflow comment says the opposite; this repo's comments describe the real behaviour.
+- Release needs the `PUBLISH_MODRINTH_TOKEN` and `PUBLISH_GITHUB_TOKEN` repository secrets, and a `## [1.4.0] - <date>` CHANGELOG heading before tagging `v1.4.0`.
+- `AGENTS.md`, `docs/CONTRIBUTING.md` (with the links from `modding_reference.md`, now deleted) and the README restructure are in; the README item table has an "On 1.21.1" column. The Modrinth images moved to `modrinth/assets/`; the Modrinth page's description may still link the old `assets/modrinth/` URLs.
+- `mod.description` in `gradle.properties` now feeds `fabric.mod.json` as well as both toml files.
+
+Verify: `./gradlew build` (all four targets) and a local dry-run `publishMods` pass. Real-install testing from Phases 2 and 3 is still outstanding.
+
 ## 8. Suggested PR sequence
 
 1. Phase 0 clean-up
@@ -147,7 +156,7 @@ Verify: full `./gradlew build` (all four targets) passes, both datagen runs are 
 3. Phase 2 1.20.1-forge
 4. Phase 3a datagen + `versions/data` split, still building only 1.20.1
 5. Phase 3b 1.21.1 Fabric + NeoForge, content gating, aliases
-6. Phase 4 CI/release/docs → tag `v1.5.0`
+6. Phase 4 CI/release/docs → tag `v1.4.0` (`mod.version`)
 
 Each PR must pass `./gradlew build` for every target defined at that point, and include a real-install test of the targets it touches.
 

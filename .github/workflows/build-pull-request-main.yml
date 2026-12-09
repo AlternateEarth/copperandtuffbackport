@@ -3,7 +3,7 @@ name: build-pull-request
 on:
   pull_request:
     branches: ["main"]
-    paths-ignore: ["**.md", "**/assets/modrinth/**"]
+    paths-ignore: ["**.md", "modrinth/**"]
 
 env:
   JAVA_VERSION: 21

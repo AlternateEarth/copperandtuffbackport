@@ -3,7 +3,7 @@ name: build-pull-merge
 on:
   push:
     branches: ["main"]
-    paths-ignore: ["**.md", "**/assets/modrinth/**"]
+    paths-ignore: ["**.md", "modrinth/**"]
 
 env:
   JAVA_VERSION: 21

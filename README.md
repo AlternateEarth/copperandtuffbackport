@@ -17,101 +17,102 @@ Original version created by [XanthianZ](https://github.com/xanthian), last updat
 
 ### Items and blocks
 
-| Block                             | Type     | Minecraft Tags | Recipe | Loot Table | Advancements | Tool Required |
-| --------------------------------- | -------- | -------------- | ------ | ---------- | ------------ | ------------- |
-| Chiseled Copper                   | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Exposed Chiseled Copper           | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Weathered Chiseled Copper         | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Oxidized Chiseled Copper          | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Chiseled Copper             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Exposed Chiseled Copper     | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Weathered Chiseled Copper   | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Oxidized Chiseled Copper    | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Copper Grate                      | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Exposed Copper Grate              | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Weathered Copper Grate            | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Oxidized Copper Grate             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Copper Grate                | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Exposed Copper Grate        | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Weathered Copper Grate      | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Oxidized Copper Grate       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Copper Bulb                       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Exposed Copper Bulb               | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Weathered Copper Bulb             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Oxidized Copper Bulb              | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Copper Bulb                 | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Exposed Copper Bulb         | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Weathered Copper Bulb       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Oxidized Copper Bulb        | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Copper Door                       | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Exposed Copper Door               | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Weathered Copper Door             | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Oxidized Copper Door              | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Copper Door                 | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Exposed Copper Door         | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Weathered Copper Door       | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Oxidized Copper Door        | Door     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Copper Trapdoor                   | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Exposed Copper Trapdoor           | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Weathered Copper Trapdoor         | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Oxidized Copper Trapdoor          | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Copper Trapdoor             | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Exposed Copper Trapdoor     | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Weathered Copper Trapdoor   | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Waxed Oxidized Copper Trapdoor    | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe |
-| Copper Lantern                    | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       |
-| Exposed Copper Lantern            | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Weathered Copper Lantern          | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Oxidized Copper Lantern           | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Waxed Copper Lantern              | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Exposed Copper Lantern      | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Weathered Copper Lantern    | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Oxidized Copper Lantern     | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       |
-| Copper Chain                      | Chain    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Exposed Copper Chain              | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Weathered Copper Chain            | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Oxidized Copper Chain             | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Waxed Copper Chain                | Chain    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Exposed Copper Chain        | Chain    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Weathered Copper Chain      | Chain    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Oxidized Copper Chain       | Chain    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Copper Bars                       | Bars     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Exposed Copper Bars               | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Weathered Copper Bars             | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Oxidized Copper Bars              | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       |
-| Waxed Copper Bars                 | Bars     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Exposed Copper Bars         | Bars     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Weathered Copper Bars       | Bars     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Waxed Oxidized Copper Bars        | Bars     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Chiseled Tuff                     | Block    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Chiseled Tuff Bricks              | Block    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Polished Tuff                     | Block    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Polished Tuff Slab                | Slab     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Polished Tuff Stairs              | Stair    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Polished Tuff Wall                | Wall     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Slab                         | Slab     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Stairs                       | Stair    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Wall                         | Wall     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Bricks                       | Block    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Brick Slab                   | Slab     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Brick Stairs                 | Stair    | Y              | Y      | Y          | Y            | Pickaxe       |
-| Tuff Brick Wall                   | Wall     | Y              | Y      | Y          | Y            | Pickaxe       |
-| Copper Helmet                     | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Chestplate                 | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Leggings                   | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Boots                      | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Sword                      | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Shovel                     | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Pickaxe                    | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Axe                        | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Hoe                        | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Horse Armor                | Item     | N/A            | Y      | N/A        | Y            | N/A           |
-| Copper Nugget                     | Item     | Y              | Y      | N/A        | Y            | N/A           |
-| Copper Torch                      | Item     | Y              | Y      | Y          | Y            | N/A           |
-| Bolt Armor Trim Smithing Template | Item     | Y              | Y      | N/A        | Y            | N/A           |
+| Block                             | Type     | Minecraft Tags | Recipe | Loot Table | Advancements | Tool Required | On 1.21.1 |
+| --------------------------------- | -------- | -------------- | ------ | ---------- | ------------ | ------------- | --------- |
+| Chiseled Copper                   | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Exposed Chiseled Copper           | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Weathered Chiseled Copper         | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Oxidized Chiseled Copper          | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Chiseled Copper             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Exposed Chiseled Copper     | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Weathered Chiseled Copper   | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Oxidized Chiseled Copper    | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Copper Grate                      | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Exposed Copper Grate              | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Weathered Copper Grate            | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Oxidized Copper Grate             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Copper Grate                | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Exposed Copper Grate        | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Weathered Copper Grate      | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Oxidized Copper Grate       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Copper Bulb                       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Exposed Copper Bulb               | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Weathered Copper Bulb             | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Oxidized Copper Bulb              | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Copper Bulb                 | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Exposed Copper Bulb         | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Weathered Copper Bulb       | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Oxidized Copper Bulb        | Block    | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Copper Door                       | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Exposed Copper Door               | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Weathered Copper Door             | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Oxidized Copper Door              | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Waxed Copper Door                 | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Waxed Exposed Copper Door         | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Waxed Weathered Copper Door       | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Waxed Oxidized Copper Door        | Door     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Copper Trapdoor                   | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Exposed Copper Trapdoor           | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Weathered Copper Trapdoor         | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Oxidized Copper Trapdoor          | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Copper Trapdoor             | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Exposed Copper Trapdoor     | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Weathered Copper Trapdoor   | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Waxed Oxidized Copper Trapdoor    | Trapdoor | Y              | Y      | Y          | Y            | Stone Pickaxe | Vanilla   |
+| Copper Lantern                    | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Exposed Copper Lantern            | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Weathered Copper Lantern          | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Oxidized Copper Lantern           | Lantern  | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Waxed Copper Lantern              | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Exposed Copper Lantern      | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Weathered Copper Lantern    | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Oxidized Copper Lantern     | Lantern  | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Copper Chain                      | Chain    | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Exposed Copper Chain              | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Weathered Copper Chain            | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Oxidized Copper Chain             | Chain    | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Waxed Copper Chain                | Chain    | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Exposed Copper Chain        | Chain    | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Weathered Copper Chain      | Chain    | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Oxidized Copper Chain       | Chain    | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Copper Bars                       | Bars     | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Exposed Copper Bars               | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Weathered Copper Bars             | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Oxidized Copper Bars              | Bars     | Y              | N/A    | Y          | N/A          | Pickaxe       | Y         |
+| Waxed Copper Bars                 | Bars     | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Exposed Copper Bars         | Bars     | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Weathered Copper Bars       | Bars     | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Waxed Oxidized Copper Bars        | Bars     | Y              | Y      | Y          | Y            | Pickaxe       | Y         |
+| Chiseled Tuff                     | Block    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Chiseled Tuff Bricks              | Block    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Polished Tuff                     | Block    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Polished Tuff Slab                | Slab     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Polished Tuff Stairs              | Stair    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Polished Tuff Wall                | Wall     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Slab                         | Slab     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Stairs                       | Stair    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Wall                         | Wall     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Bricks                       | Block    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Brick Slab                   | Slab     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Brick Stairs                 | Stair    | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Tuff Brick Wall                   | Wall     | Y              | Y      | Y          | Y            | Pickaxe       | Vanilla   |
+| Copper Helmet                     | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Chestplate                 | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Leggings                   | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Boots                      | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Sword                      | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Shovel                     | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Pickaxe                    | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Axe                        | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Hoe                        | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Horse Armor                | Item     | N/A            | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Nugget                     | Item     | Y              | Y      | N/A        | Y            | N/A           | Y         |
+| Copper Torch                      | Item     | Y              | Y      | Y          | Y            | N/A           | Y         |
+| Bolt Armor Trim Smithing Template | Item     | Y              | Y      | N/A        | Y            | N/A           | Vanilla   |
 
 ### Notes
 
+- **On 1.21.1**: "Vanilla" means Minecraft 1.21 already has it, so this mod doesn't add it there.
 - **N/A** means the column doesn't apply, or the thing doesn't exist. Items have no loot table, and the exposed, weathered and oxidized stages of copper lanterns, chains and bars have no crafting recipe or advancement. Those stages are only reached by oxidation.
 - **Waxed** blocks are made by combining the unwaxed block with honeycomb, or crafted from waxed copper blocks where a recipe exists.
 - The **Bolt Armor Trim Smithing Template** is a smithing template for the bolt armor trim, which works on copper armor.
@@ -126,20 +127,15 @@ Minecraft 1.21 already has chiseled copper, copper grates, bulbs, doors and trap
 
 Copper horse armor is added to these chest loot tables, one roll at the stated chance: simple dungeon 19.4%, desert pyramid 17%, nether bridge 17.9%, village weaponsmith 5.6%, end city treasure 4.6%, jungle temple 4.4%, stronghold corridor 2.5%. The bolt armor trim smithing template drops from skeleton horses at 25%.
 
-## References
+## Dependencies
 
-- [Copper Blocks and Items](https://minecraft.wiki/w/Copper)
-- [Tuff Blocks](https://minecraft.wiki/w/Tuff)
+- **Fabric**: [Fabric API](https://modrinth.com/mod/fabric-api).
+- **Forge / NeoForge**: nothing else.
 
-## XanthianZ's Links
+## Contributing
 
-- [Discord](https://discord.com/invite/JMxYXtMz5r)
-- [GitHub](https://github.com/xanthian/copperandtuffbackport)
-- [Original Mod](https://www.curseforge.com/minecraft/mc-mods/copper-and-tuff-backport)
-
-## Notifications
-
-XanthianZ if you want to take over this repository, please contact me.
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for how to add content, regenerate data and
+test, and [AGENTS.md](AGENTS.md) for how the code is organized and its conventions.
 
 ## Local Development
 
@@ -165,10 +161,26 @@ This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + A
 
 Built jars land in `versions/<target>/build/libs/`. Edit only `src/` - everything under `versions/<target>/` is generated.
 
-## Updating the mod
-
-When an update is made to the mod, the following needs to be done to bump the version:
+## Releasing
 
 - Update `mod.version` in `gradle.properties`.
 - Add a `## [<version>] - <date>` section to `CHANGELOG.md`, written for players.
-- Tag the release commit `v<version>`. The tag must match `mod.version`, or the release workflow fails.
+- Tag the release commit `v<version>` and push the tag. The release workflow checks the tag
+  matches `mod.version` and that the changelog has the section, publishes every target to
+  Modrinth and creates the GitHub release. Details in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#releasing).
+
+## License
+
+[MIT](LICENSE).
+
+## Credits
+
+Original mod by [XanthianZ](https://github.com/xanthian): [Discord](https://discord.com/invite/JMxYXtMz5r),
+[GitHub](https://github.com/xanthian/copperandtuffbackport),
+[original mod page](https://www.curseforge.com/minecraft/mc-mods/copper-and-tuff-backport).
+XanthianZ, if you want to take this repository over, please get in touch.
+
+## References
+
+- [Copper Blocks and Items](https://minecraft.wiki/w/Copper)
+- [Tuff Blocks](https://minecraft.wiki/w/Tuff)
