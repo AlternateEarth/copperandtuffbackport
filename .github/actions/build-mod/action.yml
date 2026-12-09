@@ -4,7 +4,11 @@ inputs:
   java-version:
     description: 'JDK version to build with'
     required: false
-    default: '17'
+    default: '21'
+  verify-datagen:
+    description: 'Also run datagen and fail if it differs from what is committed'
+    required: false
+    default: 'false'
 runs:
   using: 'composite'
   steps:
@@ -27,3 +31,34 @@ runs:
     - name: Build With Gradle
       shell: bash
       run: ./gradlew build
+
+    - name: Verify generated data is up to date
+      # Each Minecraft version's datagen writes to its own versions/data/<mc>/src/main/generated
+      # folder, so the runs never share an output directory. Run them one at a time anyway,
+      # matching the local instructions in CONTRIBUTING.md. The folders are wiped first so a
+      # file a provider stopped generating shows up as a deletion instead of lingering.
+      if: inputs.verify-datagen == 'true'
+      shell: bash
+      run: |
+        for target in 1.20.1-fabric 1.20.3-fabric 1.21.1-fabric; do
+          mc="${target%-*}"
+          rm -rf "versions/data/$mc/src/main/generated"
+          ./gradlew ":$target:runDatagen"
+        done
+
+        if [ -n "$(git status --porcelain -- versions/data)" ]; then
+          git status --short -- versions/data
+          echo "::error::Generated data doesn't match what's committed. See CONTRIBUTING.md's 'Generated data' section, rerun datagen and commit the result." && exit 1
+        fi
+
+    - name: Build With Gradle
+      shell: bash
+      run: ./gradlew build
+
+    - name: Verify generated data is up to date
+      # Placeholder: this mod has no datagen yet, so there is nothing to verify. The input
+      # exists so the workflows that already pass verify-datagen: true use a declared input.
+      # Datagen arrives with the 1.21.1 migration (see docs/migration-plan.md, Phase 3a).
+      if: inputs.verify-datagen == 'true'
+      shell: bash
+      run: echo "No datagen configured yet - skipping."

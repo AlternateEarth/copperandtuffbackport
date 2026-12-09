@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "copperandtuffbackport",
   "version": "${version}",
-  "name": "CopperandTuffBackport",
-  "description": "Backport of 1.21 Copper & Tuff features",
+  "name": "Copper and Tuff Backport",
+  "description": "${description}",
   "authors": ["Xanthian", "kylelaverty"],
   "contact": {
     "repo": "https://github.com/AlternateEarth/CopperandTuffBackport",
@@ -13,13 +13,14 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["xanthian.copperandtuffbackport.Initialise"],
-    "client": ["xanthian.copperandtuffbackport.ClientInit"]
+    "main": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackport"],
+    "client": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackportClient"],
+    "fabric-datagen": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackportDataGenerator"]
   },
   "depends": {
-    "fabricloader": ">=0.14.20",
-    "fabric": "*",
-    "minecraft": "~1.20.1",
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "minecraft": "${minecraftRange}",
     "java": ">=17"
   }
 }
