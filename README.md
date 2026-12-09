@@ -4,6 +4,12 @@
 
 Backports the Copper and Tuff blocks due to be implemented in 1.21 to older versions of MC.
 
+| Minecraft | Loaders        |
+|-----------|----------------|
+| 1.20.1    | Fabric, Forge  |
+
+On Fabric, [Fabric API](https://modrinth.com/mod/fabric-api) is required.
+
 Original version created by [XanthianZ](https://github.com/xanthian), last updated August 2024.
 
 ## Features
@@ -130,12 +136,12 @@ XanthianZ if you want to take over this repository, please contact me.
 
 ## Local Development
 
-This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Right now the only target is **1.20.1 Fabric**.
+This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Current targets: **1.20.1 Fabric** and **1.20.1 Forge** (`1.20.1-fabric`, `1.20.1-forge`). The source lives once under `src/`, with loader-specific code in `/*? if fabric {*/ ... /*?}*/`-style Stonecutter blocks.
 
 ### Requirements
 
 - **JDK 21** on `JAVA_HOME` to run Gradle.
-- **JDK 17** installed as well: the 1.20.1 target compiles against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
+- **JDK 17** installed as well: the 1.20.1 targets compile against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
 - No local Gradle install is needed; the wrapper downloads Gradle 9.6.1. On Linux, make it executable first: `chmod +x gradlew`.
 
 ### Building
@@ -145,6 +151,7 @@ This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + A
 ./gradlew :1.20.1-fabric:build          # one target
 ./gradlew :1.20.1-fabric:runClient      # dev client for one target
 ./gradlew :1.20.1-fabric:deployToPrism  # copy the jar into a Prism instance named "1.20.1-fabric"
+./gradlew :1.20.1-forge:deployToPrism   # same for Forge (its runClient crashes in Forge's own bootstrap, so test here)
 ```
 
 Built jars land in `versions/<target>/build/libs/`. Edit only `src/` - everything under `versions/<target>/` is generated.

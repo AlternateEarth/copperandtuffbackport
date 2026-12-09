@@ -1,5 +1,6 @@
 package net.alternateearth.copperandtuffbackport.block;
 
+import net.alternateearth.copperandtuffbackport.util.ModOxidation;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Oxidizable;
 import net.minecraft.block.PaneBlock;
@@ -7,7 +8,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 
-public class OxidizableBarBlock extends PaneBlock implements Oxidizable {
+public class OxidizableBarBlock extends PaneBlock implements ModOxidizable {
     private final OxidationLevel oxidationLevel;
 
     public OxidizableBarBlock(OxidationLevel oxidationLevel, Settings settings) {
@@ -20,7 +21,7 @@ public class OxidizableBarBlock extends PaneBlock implements Oxidizable {
     }
 
     public boolean hasRandomTicks(BlockState state) {
-        return Oxidizable.getIncreasedOxidationBlock(state.getBlock()).isPresent();
+        return ModOxidation.getIncreasedOxidationBlock(state.getBlock()).isPresent();
     }
 
     public OxidationLevel getDegradationLevel() {

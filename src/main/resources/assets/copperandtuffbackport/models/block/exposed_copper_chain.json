@@ -1,5 +1,6 @@
 {
   "parent": "copperandtuffbackport:block/template_chain",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "copperandtuffbackport:block/exposed_copper_chain"
   }

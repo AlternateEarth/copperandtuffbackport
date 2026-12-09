@@ -1,5 +1,6 @@
 {
   "parent": "copperandtuffbackport:block/template_bars_post_ends",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bars": "copperandtuffbackport:block/copper_bars",
     "edge": "copperandtuffbackport:block/copper_bars"

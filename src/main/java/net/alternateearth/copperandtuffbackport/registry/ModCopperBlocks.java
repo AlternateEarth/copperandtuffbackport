@@ -1,16 +1,18 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.*;
 import net.minecraft.block.piston.PistonBehavior;
+import net.minecraft.entity.EntityType;
+import net.minecraft.state.property.Properties;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.BlockView;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.util.Identifier;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 import net.alternateearth.copperandtuffbackport.block.*;
+
+import java.util.function.ToIntFunction;
 
 import static net.minecraft.block.Blocks.*;
 
@@ -18,80 +20,80 @@ public class ModCopperBlocks {
 
     private static final int COPPER_TORCH_LIGHT_LEVEL = 12;
 
-    public static final Block CHISELED_COPPER = new OxidizableBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.copyOf(COPPER_BLOCK));
-    public static final Block EXPOSED_CHISELED_COPPER = new OxidizableBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(EXPOSED_COPPER));
-    public static final Block OXIDIZED_CHISELED_COPPER = new OxidizableBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(OXIDIZED_COPPER));
-    public static final Block WEATHERED_CHISELED_COPPER = new OxidizableBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(WEATHERED_COPPER));
-    public static final Block WAXED_CHISELED_COPPER = new Block(FabricBlockSettings.copyOf(CHISELED_COPPER));
-    public static final Block WAXED_EXPOSED_CHISELED_COPPER = new Block(FabricBlockSettings.copyOf(EXPOSED_CHISELED_COPPER));
-    public static final Block WAXED_OXIDIZED_CHISELED_COPPER = new Block(FabricBlockSettings.copyOf(OXIDIZED_CHISELED_COPPER));
-    public static final Block WAXED_WEATHERED_CHISELED_COPPER = new Block(FabricBlockSettings.copyOf(WEATHERED_CHISELED_COPPER));
+    public static final Block CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(COPPER_BLOCK));
+    public static final Block EXPOSED_CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(EXPOSED_COPPER));
+    public static final Block OXIDIZED_CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(OXIDIZED_COPPER));
+    public static final Block WEATHERED_CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(WEATHERED_COPPER));
+    public static final Block WAXED_CHISELED_COPPER = new Block(AbstractBlock.Settings.copy(CHISELED_COPPER));
+    public static final Block WAXED_EXPOSED_CHISELED_COPPER = new Block(AbstractBlock.Settings.copy(EXPOSED_CHISELED_COPPER));
+    public static final Block WAXED_OXIDIZED_CHISELED_COPPER = new Block(AbstractBlock.Settings.copy(OXIDIZED_CHISELED_COPPER));
+    public static final Block WAXED_WEATHERED_CHISELED_COPPER = new Block(AbstractBlock.Settings.copy(WEATHERED_CHISELED_COPPER));
 
-    public static final Block COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.create().mapColor(COPPER_BLOCK.getDefaultMapColor()).strength(3.0F, 6.0F).nonOpaque().requiresTool().pistonBehavior(PistonBehavior.DESTROY));
-    public static final Block WAXED_COPPER_DOOR = new CopperDoorBlock(FabricBlockSettings.copyOf(COPPER_DOOR), ModBlockSetTypes.COPPER);
-    public static final Block EXPOSED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_DOOR).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_EXPOSED_COPPER_DOOR = new CopperDoorBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_DOOR), ModBlockSetTypes.COPPER);
-    public static final Block OXIDIZED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_DOOR).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_OXIDIZED_COPPER_DOOR = new CopperDoorBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_DOOR), ModBlockSetTypes.COPPER);
-    public static final Block WEATHERED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_DOOR).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_WEATHERED_COPPER_DOOR = new CopperDoorBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_DOOR), ModBlockSetTypes.COPPER);
+    public static final Block COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.create().mapColor(COPPER_BLOCK.getDefaultMapColor()).strength(3.0F, 6.0F).nonOpaque().requiresTool().pistonBehavior(PistonBehavior.DESTROY));
+    public static final Block WAXED_COPPER_DOOR = new CopperDoorBlock(AbstractBlock.Settings.copy(COPPER_DOOR), ModBlockSetTypes.COPPER);
+    public static final Block EXPOSED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(COPPER_DOOR).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_EXPOSED_COPPER_DOOR = new CopperDoorBlock(AbstractBlock.Settings.copy(EXPOSED_COPPER_DOOR), ModBlockSetTypes.COPPER);
+    public static final Block OXIDIZED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(COPPER_DOOR).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_OXIDIZED_COPPER_DOOR = new CopperDoorBlock(AbstractBlock.Settings.copy(OXIDIZED_COPPER_DOOR), ModBlockSetTypes.COPPER);
+    public static final Block WEATHERED_COPPER_DOOR = new OxidizableDoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_DOOR).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_WEATHERED_COPPER_DOOR = new CopperDoorBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_DOOR), ModBlockSetTypes.COPPER);
 
-    public static final Block COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.create().mapColor(COPPER_BLOCK.getDefaultMapColor()).strength(3.0F, 6.0F).requiresTool().nonOpaque().allowsSpawning(Blocks::never));
-    public static final Block WAXED_COPPER_TRAPDOOR = new TrapdoorBlock(FabricBlockSettings.copyOf(COPPER_TRAPDOOR), ModBlockSetTypes.COPPER);
-    public static final Block EXPOSED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_TRAPDOOR).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_EXPOSED_COPPER_TRAPDOOR = new TrapdoorBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_TRAPDOOR), ModBlockSetTypes.COPPER);
-    public static final Block OXIDIZED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_TRAPDOOR).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_OXIDIZED_COPPER_TRAPDOOR = new TrapdoorBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_TRAPDOOR), ModBlockSetTypes.COPPER);
-    public static final Block WEATHERED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_TRAPDOOR).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_WEATHERED_COPPER_TRAPDOOR = new TrapdoorBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_TRAPDOOR), ModBlockSetTypes.COPPER);
+    public static final Block COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.UNAFFECTED, trapdoorSettings(COPPER_BLOCK.getDefaultMapColor()));
+    public static final Block WAXED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(COPPER_BLOCK.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block EXPOSED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.EXPOSED, trapdoorSettings(EXPOSED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_EXPOSED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(EXPOSED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block OXIDIZED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.OXIDIZED, trapdoorSettings(OXIDIZED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_OXIDIZED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(OXIDIZED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block WEATHERED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.WEATHERED, trapdoorSettings(WEATHERED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_WEATHERED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(WEATHERED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
 
-    public static final Block COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.create().strength(3.0F, 6.0F).sounds(ModSounds.COPPER_GRATE).mapColor(MapColor.ORANGE).nonOpaque().requiresTool().allowsSpawning(Blocks::never).solidBlock(Blocks::never).suffocates(Blocks::never).blockVision(Blocks::never));
-    public static final Block WAXED_COPPER_GRATE = new GrateBlock(FabricBlockSettings.copyOf(COPPER_GRATE));
-    public static final Block EXPOSED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_GRATE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
-    public static final Block WAXED_EXPOSED_COPPER_GRATE = new GrateBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_GRATE));
-    public static final Block WEATHERED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_GRATE).mapColor(MapColor.DARK_AQUA));
-    public static final Block WAXED_WEATHERED_COPPER_GRATE = new GrateBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_GRATE));
-    public static final Block OXIDIZED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_GRATE).mapColor(MapColor.TEAL));
-    public static final Block WAXED_OXIDIZED_COPPER_GRATE = new GrateBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_GRATE));
+    public static final Block COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.UNAFFECTED, grateSettings(MapColor.ORANGE));
+    public static final Block WAXED_COPPER_GRATE = new GrateBlock(grateSettings(MapColor.ORANGE));
+    public static final Block EXPOSED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.EXPOSED, grateSettings(MapColor.TERRACOTTA_LIGHT_GRAY));
+    public static final Block WAXED_EXPOSED_COPPER_GRATE = new GrateBlock(grateSettings(MapColor.TERRACOTTA_LIGHT_GRAY));
+    public static final Block WEATHERED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.WEATHERED, grateSettings(MapColor.DARK_AQUA));
+    public static final Block WAXED_WEATHERED_COPPER_GRATE = new GrateBlock(grateSettings(MapColor.DARK_AQUA));
+    public static final Block OXIDIZED_COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.OXIDIZED, grateSettings(MapColor.TEAL));
+    public static final Block WAXED_OXIDIZED_COPPER_GRATE = new GrateBlock(grateSettings(MapColor.TEAL));
 
-    public static final Block COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.create().mapColor(COPPER_BLOCK.getDefaultMapColor()).strength(3.0F, 6.0F).sounds(ModSounds.COPPER_BULB).requiresTool().solidBlock(Blocks::never).luminance(createLightLevelFromLitBlockState(15)));
-    public static final Block WAXED_COPPER_BULB = new BulbBlock(FabricBlockSettings.copyOf(COPPER_BULB));
-    public static final Block EXPOSED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_BULB).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).luminance(createLightLevelFromLitBlockState(12)));
-    public static final Block WAXED_EXPOSED_COPPER_BULB = new BulbBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_BULB));
-    public static final Block WEATHERED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_BULB).mapColor(MapColor.DARK_AQUA).luminance(createLightLevelFromLitBlockState(8)));
-    public static final Block WAXED_WEATHERED_COPPER_BULB = new BulbBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_BULB));
-    public static final Block OXIDIZED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_BULB).mapColor(MapColor.TEAL).luminance(createLightLevelFromLitBlockState(4)));
-    public static final Block WAXED_OXIDIZED_COPPER_BULB = new BulbBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_BULB));
+    public static final Block COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.UNAFFECTED, bulbSettings(COPPER_BLOCK.getDefaultMapColor(), 15));
+    public static final Block WAXED_COPPER_BULB = new BulbBlock(bulbSettings(COPPER_BLOCK.getDefaultMapColor(), 15));
+    public static final Block EXPOSED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.EXPOSED, bulbSettings(MapColor.TERRACOTTA_LIGHT_GRAY, 12));
+    public static final Block WAXED_EXPOSED_COPPER_BULB = new BulbBlock(bulbSettings(MapColor.TERRACOTTA_LIGHT_GRAY, 12));
+    public static final Block WEATHERED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.WEATHERED, bulbSettings(MapColor.DARK_AQUA, 8));
+    public static final Block WAXED_WEATHERED_COPPER_BULB = new BulbBlock(bulbSettings(MapColor.DARK_AQUA, 8));
+    public static final Block OXIDIZED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.OXIDIZED, bulbSettings(MapColor.TEAL, 4));
+    public static final Block WAXED_OXIDIZED_COPPER_BULB = new BulbBlock(bulbSettings(MapColor.TEAL, 4));
 
-    public static final Block COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.copy(LANTERN));
-    public static final Block WAXED_COPPER_LANTERN = new LanternBlock(FabricBlockSettings.copy(COPPER_LANTERN));
-    public static final Block EXPOSED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copy(COPPER_LANTERN));
-    public static final Block WAXED_EXPOSED_COPPER_LANTERN = new LanternBlock(FabricBlockSettings.copy(EXPOSED_COPPER_LANTERN));
-    public static final Block WEATHERED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copy(COPPER_LANTERN));
-    public static final Block WAXED_WEATHERED_COPPER_LANTERN = new LanternBlock(FabricBlockSettings.copy(WEATHERED_COPPER_LANTERN));
-    public static final Block OXIDIZED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copy(COPPER_LANTERN));
-    public static final Block WAXED_OXIDIZED_COPPER_LANTERN = new LanternBlock(FabricBlockSettings.copy(OXIDIZED_COPPER_LANTERN));
+    public static final Block COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(LANTERN));
+    public static final Block WAXED_COPPER_LANTERN = new LanternBlock(AbstractBlock.Settings.copy(COPPER_LANTERN));
+    public static final Block EXPOSED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(COPPER_LANTERN));
+    public static final Block WAXED_EXPOSED_COPPER_LANTERN = new LanternBlock(AbstractBlock.Settings.copy(EXPOSED_COPPER_LANTERN));
+    public static final Block WEATHERED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_LANTERN));
+    public static final Block WAXED_WEATHERED_COPPER_LANTERN = new LanternBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_LANTERN));
+    public static final Block OXIDIZED_COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(COPPER_LANTERN));
+    public static final Block WAXED_OXIDIZED_COPPER_LANTERN = new LanternBlock(AbstractBlock.Settings.copy(OXIDIZED_COPPER_LANTERN));
 
-    public static final Block COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.copyOf(CHAIN));
-    public static final Block WAXED_COPPER_CHAIN = new ChainBlock(FabricBlockSettings.copyOf(COPPER_CHAIN));
-    public static final Block EXPOSED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_CHAIN).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_EXPOSED_COPPER_CHAIN = new ChainBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_CHAIN));
-    public static final Block WEATHERED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_CHAIN).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_WEATHERED_COPPER_CHAIN = new ChainBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_CHAIN));
-    public static final Block OXIDIZED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_CHAIN).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_OXIDIZED_COPPER_CHAIN = new ChainBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_CHAIN));
+    public static final Block COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(CHAIN));
+    public static final Block WAXED_COPPER_CHAIN = new ChainBlock(AbstractBlock.Settings.copy(COPPER_CHAIN));
+    public static final Block EXPOSED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(COPPER_CHAIN).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_EXPOSED_COPPER_CHAIN = new ChainBlock(AbstractBlock.Settings.copy(EXPOSED_COPPER_CHAIN));
+    public static final Block WEATHERED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_CHAIN).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_WEATHERED_COPPER_CHAIN = new ChainBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_CHAIN));
+    public static final Block OXIDIZED_COPPER_CHAIN = new OxidizableChainBlock(Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(COPPER_CHAIN).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_OXIDIZED_COPPER_CHAIN = new ChainBlock(AbstractBlock.Settings.copy(OXIDIZED_COPPER_CHAIN));
 
-    public static final Block COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.UNAFFECTED, FabricBlockSettings.copyOf(IRON_BARS).sounds(BlockSoundGroup.COPPER));
-    public static final Block WAXED_COPPER_BARS = new PaneBlock(FabricBlockSettings.copyOf(COPPER_BARS));
-    public static final Block EXPOSED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.EXPOSED, FabricBlockSettings.copyOf(COPPER_BARS).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_EXPOSED_COPPER_BARS = new PaneBlock(FabricBlockSettings.copyOf(EXPOSED_COPPER_BARS));
-    public static final Block OXIDIZED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.OXIDIZED, FabricBlockSettings.copyOf(COPPER_BARS).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_OXIDIZED_COPPER_BARS = new PaneBlock(FabricBlockSettings.copyOf(OXIDIZED_COPPER_BARS));
-    public static final Block WEATHERED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.WEATHERED, FabricBlockSettings.copyOf(COPPER_BARS).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_WEATHERED_COPPER_BARS = new PaneBlock(FabricBlockSettings.copyOf(WEATHERED_COPPER_BARS));
+    public static final Block COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(IRON_BARS).sounds(BlockSoundGroup.COPPER));
+    public static final Block WAXED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(COPPER_BARS));
+    public static final Block EXPOSED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(COPPER_BARS).mapColor(EXPOSED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_EXPOSED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(EXPOSED_COPPER_BARS));
+    public static final Block OXIDIZED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(COPPER_BARS).mapColor(OXIDIZED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_OXIDIZED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(OXIDIZED_COPPER_BARS));
+    public static final Block WEATHERED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_BARS).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
+    public static final Block WAXED_WEATHERED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_BARS));
 
-    public static final Block COPPER_TORCH = new TorchBlock(FabricBlockSettings.copyOf(Blocks.TORCH).luminance(state -> COPPER_TORCH_LIGHT_LEVEL), ModParticles.COPPER_FLAME);
-    public static final Block COPPER_WALL_TORCH = new WallTorchBlock(FabricBlockSettings.copyOf(COPPER_TORCH), ModParticles.COPPER_FLAME);
+    public static final Block COPPER_TORCH = new TorchBlock(AbstractBlock.Settings.copy(Blocks.TORCH).luminance(state -> COPPER_TORCH_LIGHT_LEVEL), ModParticles.COPPER_FLAME);
+    public static final Block COPPER_WALL_TORCH = new WallTorchBlock(AbstractBlock.Settings.copy(COPPER_TORCH), ModParticles.COPPER_FLAME);
 
     public static void registerBlocks() {
 
@@ -171,14 +173,43 @@ public class ModCopperBlocks {
         registerBlockOnly("copper_wall_torch", COPPER_WALL_TORCH);
     }
 
+    // Vanilla's AbstractBlock.Settings.copy() does not copy the spawning/solid/suffocation/vision
+    // predicates (Fabric API's old FabricBlockSettings.copyOf() did). Each family that sets them
+    // builds its settings here instead, so every oxidation stage and its waxed twin get them.
+    private static AbstractBlock.Settings grateSettings(MapColor color) {
+        return AbstractBlock.Settings.create().strength(3.0F, 6.0F).sounds(ModSounds.COPPER_GRATE).mapColor(color).nonOpaque().requiresTool()
+                .allowsSpawning(ModCopperBlocks::never).solidBlock(ModCopperBlocks::never).suffocates(ModCopperBlocks::never).blockVision(ModCopperBlocks::never);
+    }
+
+    private static AbstractBlock.Settings trapdoorSettings(MapColor color) {
+        return AbstractBlock.Settings.create().mapColor(color).strength(3.0F, 6.0F).requiresTool().nonOpaque().allowsSpawning(ModCopperBlocks::never);
+    }
+
+    private static AbstractBlock.Settings bulbSettings(MapColor color, int litLightLevel) {
+        return AbstractBlock.Settings.create().mapColor(color).strength(3.0F, 6.0F).sounds(ModSounds.COPPER_BULB).requiresTool()
+                .solidBlock(ModCopperBlocks::never).luminance(litLightLevel(litLightLevel));
+    }
+
+    // Local copies of Blocks.never / Blocks.createLightLevelFromLitBlockState, which are private in
+    // vanilla (Fabric API makes them reachable on Fabric only).
+    private static boolean never(BlockState state, BlockView world, BlockPos pos) {
+        return false;
+    }
+
+    private static boolean never(BlockState state, BlockView world, BlockPos pos, EntityType<?> type) {
+        return false;
+    }
+
+    private static ToIntFunction<BlockState> litLightLevel(int litLevel) {
+        return state -> state.get(Properties.LIT) ? litLevel : 0;
+    }
+
     private static void registerBlockOnly(String name, Block block) {
-        Identifier identifier = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-        Registry.register(Registries.BLOCK, identifier, block);
+        ModRegistrar.register(Registries.BLOCK, name, block);
     }
 
     private static void register(String name, Block block) {
-        Identifier identifier = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-        Registry.register(Registries.BLOCK, identifier, block);
-        Registry.register(Registries.ITEM, identifier, new BlockItem(block, new FabricItemSettings()));
+        ModRegistrar.register(Registries.BLOCK, name, block);
+        ModRegistrar.register(Registries.ITEM, name, new BlockItem(block, new Item.Settings()));
     }
 }

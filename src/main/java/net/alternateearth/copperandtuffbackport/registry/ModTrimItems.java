@@ -2,7 +2,6 @@ package net.alternateearth.copperandtuffbackport.registry;
 
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 
@@ -14,7 +13,6 @@ public class ModTrimItems {
     }
 
     private static void register(String name, Item item) {
-        Identifier itemID = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-        Registry.register(Registries.ITEM, itemID, item);
+        ModRegistrar.register(Registries.ITEM, name, item);
     }
 }

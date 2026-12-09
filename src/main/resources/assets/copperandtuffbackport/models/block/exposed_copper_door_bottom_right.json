@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/door_bottom_right",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "copperandtuffbackport:block/exposed_copper_door_bottom",
     "top": "copperandtuffbackport:block/exposed_copper_door_top"

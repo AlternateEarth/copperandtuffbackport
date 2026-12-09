@@ -88,25 +88,29 @@ Notes from doing it: the jar is now named `copperandtuffbackport-fabric-<version
 
 Verify: `./gradlew :1.20.1-fabric:build`; diff the new jar's contents against the Phase 0 jar (only package names should differ); `deployToPrism` into a 1.20.1-fabric instance and load an existing world: all blocks must still be present.
 
-## 5. Phase 2 — Add 1.20.1-forge
+## 5. Phase 2 — Add 1.20.1-forge — DONE, real-install test pending
 
-Every Fabric API call this mod uses needs a Forge path, inside `/*? if fabric {*/ … /*?} else {*/ … /*?}*/` blocks:
+Every Fabric API call now has a Forge path, inside `/*? if fabric {*/ … /*?} else {*/ … /*?}*/` blocks. What was actually done (differs from the original sketch in a few places):
 
-| Fabric API used now | Forge 1.20.1 replacement |
+| Fabric API used before | Now (both loaders unless stated) |
 |---|---|
-| `Registry.register` at init | `DeferredRegister` for blocks, items, sounds, particles (shared `register*` methods called from Fabric `onInitialize` and Forge registration events, as EIF does) |
-| `FabricBlockSettings`, `FabricItemSettings` | vanilla `AbstractBlock.Settings` / `Item.Settings` (works on both loaders; do this for Fabric too) |
-| `BlockSetTypeBuilder` | vanilla `BlockSetType` constructor + `BlockSetType.register` |
-| `OxidizableBlocksRegistry` | No Forge API. Keep a mod-owned oxidation/wax map (common code) used by our blocks' `getDegradationResult`; on Forge handle axe scraping/wax-off via `BlockEvent.BlockToolModificationEvent` (`ToolActions.AXE_SCRAPE`/`AXE_WAX_OFF`) and honeycomb waxing via `PlayerInteractEvent.RightClickBlock`. On Fabric keep `OxidizableBlocksRegistry`. |
-| `ItemGroupEvents`, `FabricItemGroup` | `BuildCreativeModeTabContentsEvent` + `DeferredRegister<ItemGroup>` |
-| `LootTableEvents.MODIFY` (horse armor, bolt template) | Global loot modifiers JSON under `data/copperandtuffbackport/loot_modifiers/` + `data/forge/loot_modifiers/global_loot_modifiers.json` |
-| `BlockRenderLayerMap` | `"render_type": "cutout"` in the block model JSON (grates, doors, trapdoors, lanterns, chains, bars, torch) |
-| `ParticleFactoryRegistry` | `RegisterParticleProvidersEvent` |
-| `FabricParticleTypes.simple()` | `new DefaultParticleType(false)` via `DeferredRegister` |
+| `Registry.register` at init | `registry/ModRegistrar`: every registry class calls `ModRegistrar.register(...)` once. Fabric registers immediately; Forge records the entry and registers it from `RegisterEvent` (the first event runs `CopperAndTuffBackport.registerContent()`). One list instead of EIF's duplicated Fabric/Forge lists. |
+| `FabricBlockSettings`, `FabricItemSettings` | Vanilla `AbstractBlock.Settings` / `Item.Settings`. Vanilla `copy()` does **not** copy the spawn/solid/suffocation/vision predicates that Fabric's `copyOf()` did, so grates, trapdoors and bulbs now build their settings from `grateSettings`/`trapdoorSettings`/`bulbSettings` factories (same values as before for every stage and waxed twin). `Blocks.never` and `createLightLevelFromLitBlockState` are private in vanilla, so `ModCopperBlocks` has local copies. |
+| `BlockSetTypeBuilder` | Kept on Fabric (vanilla `BlockSetType.register` is private there); vanilla constructor + `BlockSetType.register` on Forge. |
+| `OxidizableBlocksRegistry` | `util/ModOxidation` holds the 8 block families (same 56 pairs as before). Blocks implement `block/ModOxidizable`, which reads that table for random-tick oxidation; chiseled copper uses the new `OxidizableCopperBlock`. Fabric still feeds every pair to `OxidizableBlocksRegistry`. Forge: axe scrape/wax-off via `BlockToolModificationEvent`, honeycomb via `PlayerInteractEvent.RightClickBlock` (doors/trapdoors only while sneaking, matching vanilla's use order). |
+| `ItemGroupEvents`, `FabricItemGroup` | Own tab built with the vanilla builder's `entries(...)`; vanilla-tab placement written once against `ModItemGroup.TabEntries`, adapted to Fabric's `ItemGroupEvents` and Forge's `BuildCreativeModeTabContentsEvent` (`putAfter`/`putBefore`). |
+| `LootTableEvents.MODIFY` | Shared table of pools in `util/ModLootSpawn`. Forge uses `LootTableLoadEvent` (no global-loot-modifier JSON needed on 1.20.1); pools are named `copperandtuffbackport:extra_loot` because Forge rejects duplicate pool names. |
+| `BlockRenderLayerMap` | Still used on Fabric. Forge: `"render_type": "minecraft:cutout"` added to the 86 block models used by the 50 see-through blocks (Fabric ignores the key). |
+| `ParticleFactoryRegistry` | Forge: `RegisterParticleProvidersEvent`, wired from the main constructor only on the physical client. |
+| `FabricParticleTypes.simple()` | `new DefaultParticleType(false) {}` (constructor is protected). |
 
-Also: add `src/main/resources/META-INF/mods.toml` (copy EIF's, change IDs/text); add `modrinth` dependencies block (`fabric-api` on Fabric only).
+Also added: `META-INF/mods.toml`, `forge_version=1.20.1-47.4.10` in `versions/dependencies/1.20.1.properties`.
 
-Verify: `./gradlew build` (both targets); real-install test in a 1.20.1-forge Prism instance (EIF's AGENTS.md notes `runClient` is broken on 1.20.1-forge, so use `deployToPrism`): oxidation over time, axe scrape, honeycomb wax, creative tab, horse armor loot, bolt template drop, copper torch particle, door/trapdoor sounds.
+Known Forge gaps (not handled, low impact): lightning does not un-oxidize this mod's blocks, since that reads vanilla's table, which Forge gives no way to extend.
+
+Release: until Phase 4 the release workflow still publishes only the Fabric jar; the push-to-main CI artifact already includes both.
+
+Verify: `./gradlew build` (both targets) — passes. Still to do, real-install test in a 1.20.1-forge Prism instance (EIF's AGENTS.md notes `runClient` is broken on 1.20.1-forge, so use `deployToPrism`): oxidation over time, axe scrape, axe wax-off, honeycomb wax (including doors while sneaking), creative tab + vanilla-tab placement, horse armor loot, bolt template drop, copper torch particle, cutout rendering, door/trapdoor sounds, copper pickaxe mining iron ore. Re-check the same on 1.20.1-fabric, since its registration and block settings code changed too.
 
 ## 6. Phase 3 — Add 1.21.1 Fabric + NeoForge (Copper Age subset)
 

@@ -2,13 +2,9 @@ package net.alternateearth.copperandtuffbackport.registry;
 
 import net.alternateearth.copperandtuffbackport.item.ModCopperArmorMaterial;
 import net.alternateearth.copperandtuffbackport.item.ModCopperToolMaterial;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Direction;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 
 public class ModCopperItems {
         private static final float PLAYER_DEFAULT_ATTACK_SPEED_INVERSE = -4F;
@@ -16,12 +12,12 @@ public class ModCopperItems {
         public static final ModCopperArmorMaterial COPPER_ARMOR_MATERIAL = new ModCopperArmorMaterial();
         public static final ModCopperToolMaterial COPPER_TOOL_MATERIAL = new ModCopperToolMaterial();
 
-        public static final Item COPPER_HELMET = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new FabricItemSettings());
-        public static final Item COPPER_BOOTS = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new FabricItemSettings());
-        public static final Item COPPER_LEGGINGS = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new FabricItemSettings());
-        public static final Item COPPER_CHESTPLATE = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new FabricItemSettings());
+        public static final Item COPPER_HELMET = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Settings());
+        public static final Item COPPER_BOOTS = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Settings());
+        public static final Item COPPER_LEGGINGS = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Settings());
+        public static final Item COPPER_CHESTPLATE = new ArmorItem(COPPER_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new Item.Settings());
 
-        public static final Item COPPER_HORSE_ARMOR = new HorseArmorItem(4, "copper", new FabricItemSettings().maxCount(1));
+        public static final Item COPPER_HORSE_ARMOR = new HorseArmorItem(4, "copper", new Item.Settings().maxCount(1));
 
         // The type-specific attack damage bonus. 3 for swords, 1.5 for shovels, 1 for pickaxes, varying for axes and hoes.
         // This attack damage is combined with the base attack damage of the tool material.
@@ -31,15 +27,15 @@ public class ModCopperItems {
         // - Axe: 9
         // - Shovel: 3.5F
         // - Hoe: 1
-        public static final Item COPPER_SWORD = new SwordItem(COPPER_TOOL_MATERIAL, 3, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.6F, new FabricItemSettings());
-        public static final Item COPPER_PICKAXE = new PickaxeItem(COPPER_TOOL_MATERIAL, 1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.2F, new FabricItemSettings());
-        public static final Item COPPER_AXE = new AxeItem(COPPER_TOOL_MATERIAL, 7, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 0.8F, new FabricItemSettings());
-        public static final Item COPPER_SHOVEL = new ShovelItem(COPPER_TOOL_MATERIAL, 1.5F, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1F, new FabricItemSettings());
-        public static final Item COPPER_HOE = new HoeItem(COPPER_TOOL_MATERIAL, -1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 2F, new FabricItemSettings());
+        public static final Item COPPER_SWORD = new SwordItem(COPPER_TOOL_MATERIAL, 3, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.6F, new Item.Settings());
+        public static final Item COPPER_PICKAXE = new PickaxeItem(COPPER_TOOL_MATERIAL, 1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.2F, new Item.Settings());
+        public static final Item COPPER_AXE = new AxeItem(COPPER_TOOL_MATERIAL, 7, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 0.8F, new Item.Settings());
+        public static final Item COPPER_SHOVEL = new ShovelItem(COPPER_TOOL_MATERIAL, 1.5F, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1F, new Item.Settings());
+        public static final Item COPPER_HOE = new HoeItem(COPPER_TOOL_MATERIAL, -1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 2F, new Item.Settings());
 
-        public static final Item COPPER_NUGGET = new Item(new FabricItemSettings());
+        public static final Item COPPER_NUGGET = new Item(new Item.Settings());
 
-        public static final Item COPPER_TORCH = new VerticallyAttachableBlockItem(ModCopperBlocks.COPPER_TORCH, ModCopperBlocks.COPPER_WALL_TORCH, new FabricItemSettings().fireproof(), Direction.DOWN);
+        public static final Item COPPER_TORCH = new VerticallyAttachableBlockItem(ModCopperBlocks.COPPER_TORCH, ModCopperBlocks.COPPER_WALL_TORCH, new Item.Settings().fireproof(), Direction.DOWN);
 
         public static void registerItems() {
                 register("copper_helmet", COPPER_HELMET);
@@ -57,11 +53,10 @@ public class ModCopperItems {
 
                 register("copper_nugget", COPPER_NUGGET);
 
-                register("copper_torch", (BlockItem)COPPER_TORCH);
+                register("copper_torch", COPPER_TORCH);
         }
 
         private static void register(String name, Item item) {
-                Identifier itemID = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-                Registry.register(Registries.ITEM, itemID, item);
+                ModRegistrar.register(Registries.ITEM, name, item);
         }
 }

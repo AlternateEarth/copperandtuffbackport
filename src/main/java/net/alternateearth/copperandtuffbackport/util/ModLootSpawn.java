@@ -1,100 +1,67 @@
 package net.alternateearth.copperandtuffbackport.util;
 
-import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
+import net.alternateearth.copperandtuffbackport.registry.ModCopperItems;
+import net.alternateearth.copperandtuffbackport.registry.ModTrimItems;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.provider.number.BinomialLootNumberProvider;
-import net.alternateearth.copperandtuffbackport.registry.ModCopperItems;
-import net.alternateearth.copperandtuffbackport.registry.ModTrimItems;
+import net.minecraft.util.Identifier;
+/*? if fabric {*/
+import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
+/*?}*/
+/*? if forge {*/
+/*import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.LootTableLoadEvent;
+*/
+/*?}*/
 
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
+
+/**
+ * Extra loot this mod adds to vanilla loot tables: one roll of the item at the given chance.
+ * The table is shared; each loader adds the pools through its own loot-table hook.
+ */
 public class ModLootSpawn {
     private static final int TREASURE_AMOUNT = 1;
 
-    public static void registerLootSpawns() {
-        LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) ->{
+    private static final Map<String, Supplier<LootPool.Builder>> POOLS = Map.of(
+            "minecraft:chests/simple_dungeon", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .194F),
+            "minecraft:chests/desert_pyramid", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .17F),
+            "minecraft:chests/end_city_treasure", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .046F),
+            "minecraft:chests/jungle_temple", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .044F),
+            "minecraft:chests/nether_bridge", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .179F),
+            "minecraft:chests/stronghold_corridor", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .025F),
+            "minecraft:chests/village/village_weaponsmith", () -> pool(ModCopperItems.COPPER_HORSE_ARMOR, .056F),
+            "minecraft:entities/skeleton_horse", () -> pool(ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE, .25F)
+    );
+
+    private static LootPool.Builder pool(ItemConvertible item, float chance) {
+        return LootPool.builder()
+                .with(ItemEntry.builder(item))
+                .rolls(BinomialLootNumberProvider.create(TREASURE_AMOUNT, chance));
+    }
+
+    private static Optional<LootPool.Builder> poolFor(Identifier tableId) {
+        return Optional.ofNullable(POOLS.get(tableId.toString())).map(Supplier::get);
+    }
+
+    public static void register() {
+        /*? if fabric {*/
+        LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) -> {
             // We are only adding to the built-in loot tables, not custom ones.
             if (!source.isBuiltin()) return;
-
-            switch (id.toString()) {
-                case "minecraft:chests/simple_dungeon" -> {
-                    // 1 at 19.4% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .194F));
-                    tableBuilder.pool(poolBuilder);
-                }
-                case "minecraft:chests/desert_pyramid" -> {
-                    // 1 at 17% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .17F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:chests/end_city_treasure" -> {
-                    // 1 at 4.6% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .046F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:chests/jungle_temple" -> {
-                    // 1 at 4.4% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .044F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:chests/nether_bridge" -> {
-                    // 1 at 17.9% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .179F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:chests/stronghold_corridor" -> {
-                    // 1 at 2.5% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .025F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:chests/village/village_weaponsmith" -> {
-                    // 1 at 5.6% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModCopperItems.COPPER_HORSE_ARMOR))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .056F));
-                    tableBuilder.pool(poolBuilder);
-                }
-
-                case "minecraft:entities/skeleton_horse" -> {
-                    // 1 at 25% chance
-                    LootPool.Builder poolBuilder = LootPool.builder()
-                            .with(ItemEntry.builder(ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE))
-                            .rolls(BinomialLootNumberProvider.create(
-                                    TREASURE_AMOUNT,
-                                    .25F));
-                    tableBuilder.pool(poolBuilder);
-                }
-            }
+            poolFor(id).ifPresent(tableBuilder::pool);
         });
+        /*?} else {*/
+        /*// Forge fires this for vanilla's own tables, not for ones a datapack replaced. Forge pools
+        // need a name unique within their table.
+        MinecraftForge.EVENT_BUS.addListener((LootTableLoadEvent event) ->
+                poolFor(event.getName()).ifPresent(pool -> event.getTable().addPool(
+                        pool.name(CopperAndTuffBackport.MOD_ID + ":extra_loot").build())));*/
+        /*?}*/
     }
 }

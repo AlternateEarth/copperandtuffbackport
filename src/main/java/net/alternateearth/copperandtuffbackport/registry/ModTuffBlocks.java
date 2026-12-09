@@ -1,34 +1,31 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.block.WallBlock;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 
 import static net.minecraft.block.Blocks.TUFF;
 
 public class ModTuffBlocks {
 
-    public static final Block TUFF_SLAB = new SlabBlock(FabricBlockSettings.copy(TUFF));
-    public static final Block TUFF_STAIRS = new StairsBlock(TUFF.getDefaultState(), FabricBlockSettings.copy(TUFF));
-    public static final Block TUFF_WALL = new WallBlock(FabricBlockSettings.copy(TUFF).solid());
-    public static final Block POLISHED_TUFF = new Block(FabricBlockSettings.copy(TUFF).sounds(ModSounds.POLISHED_TUFF));
-    public static final Block POLISHED_TUFF_SLAB = new SlabBlock(FabricBlockSettings.copy(POLISHED_TUFF));
-    public static final Block POLISHED_TUFF_STAIRS = new StairsBlock(POLISHED_TUFF.getDefaultState(), FabricBlockSettings.copy(POLISHED_TUFF));
-    public static final Block POLISHED_TUFF_WALL = new WallBlock(FabricBlockSettings.copy(POLISHED_TUFF).solid());
-    public static final Block CHISELED_TUFF = new Block(FabricBlockSettings.copy(TUFF));
-    public static final Block TUFF_BRICKS = new Block(FabricBlockSettings.copy(TUFF).sounds(ModSounds.TUFF_BRICKS));
-    public static final Block TUFF_BRICK_SLAB = new SlabBlock(FabricBlockSettings.copy(TUFF_BRICKS));
-    public static final Block TUFF_BRICK_STAIRS = new StairsBlock(TUFF_BRICKS.getDefaultState(), FabricBlockSettings.copy(TUFF_BRICKS));
-    public static final Block TUFF_BRICK_WALL = new WallBlock(FabricBlockSettings.copy(TUFF_BRICKS).solid());
-    public static final Block CHISELED_TUFF_BRICKS = new Block(FabricBlockSettings.copy(TUFF_BRICKS));
+    public static final Block TUFF_SLAB = new SlabBlock(AbstractBlock.Settings.copy(TUFF));
+    public static final Block TUFF_STAIRS = new StairsBlock(TUFF.getDefaultState(), AbstractBlock.Settings.copy(TUFF));
+    public static final Block TUFF_WALL = new WallBlock(AbstractBlock.Settings.copy(TUFF).solid());
+    public static final Block POLISHED_TUFF = new Block(AbstractBlock.Settings.copy(TUFF).sounds(ModSounds.POLISHED_TUFF));
+    public static final Block POLISHED_TUFF_SLAB = new SlabBlock(AbstractBlock.Settings.copy(POLISHED_TUFF));
+    public static final Block POLISHED_TUFF_STAIRS = new StairsBlock(POLISHED_TUFF.getDefaultState(), AbstractBlock.Settings.copy(POLISHED_TUFF));
+    public static final Block POLISHED_TUFF_WALL = new WallBlock(AbstractBlock.Settings.copy(POLISHED_TUFF).solid());
+    public static final Block CHISELED_TUFF = new Block(AbstractBlock.Settings.copy(TUFF));
+    public static final Block TUFF_BRICKS = new Block(AbstractBlock.Settings.copy(TUFF).sounds(ModSounds.TUFF_BRICKS));
+    public static final Block TUFF_BRICK_SLAB = new SlabBlock(AbstractBlock.Settings.copy(TUFF_BRICKS));
+    public static final Block TUFF_BRICK_STAIRS = new StairsBlock(TUFF_BRICKS.getDefaultState(), AbstractBlock.Settings.copy(TUFF_BRICKS));
+    public static final Block TUFF_BRICK_WALL = new WallBlock(AbstractBlock.Settings.copy(TUFF_BRICKS).solid());
+    public static final Block CHISELED_TUFF_BRICKS = new Block(AbstractBlock.Settings.copy(TUFF_BRICKS));
 
     public static void registerBlocks() {
         register("tuff_slab", TUFF_SLAB);
@@ -47,8 +44,7 @@ public class ModTuffBlocks {
     }
 
     private static void register(String name, Block block) {
-        Identifier identifier = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-        Registry.register(Registries.BLOCK, identifier, block);
-        Registry.register(Registries.ITEM, identifier, new BlockItem(block, new FabricItemSettings()));
+        ModRegistrar.register(Registries.BLOCK, name, block);
+        ModRegistrar.register(Registries.ITEM, name, new BlockItem(block, new Item.Settings()));
     }
 }

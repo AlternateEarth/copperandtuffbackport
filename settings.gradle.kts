@@ -25,7 +25,7 @@ stonecutter {
         }
 
         // Planned matrix (see docs/migration-plan.md): 1.20.1 Fabric + Forge, 1.21.1 Fabric + NeoForge.
-        mc("1.20.1", "fabric")
+        mc("1.20.1", "fabric", "forge")
 
         vcsVersion = "1.20.1-fabric"
     }

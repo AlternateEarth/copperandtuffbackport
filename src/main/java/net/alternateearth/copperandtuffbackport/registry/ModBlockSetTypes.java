@@ -1,15 +1,17 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 import net.minecraft.block.BlockSetType;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
+/*? if fabric {*/
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+/*?}*/
 
+public final class ModBlockSetTypes {
 
-public record ModBlockSetTypes() {
-
+    /*? if fabric {*/
     public static final BlockSetType COPPER = new BlockSetTypeBuilder()
             .openableByHand(true)
             .soundGroup(BlockSoundGroup.COPPER)
@@ -22,5 +24,22 @@ public record ModBlockSetTypes() {
             .buttonClickOffSound(SoundEvents.BLOCK_STONE_BUTTON_CLICK_OFF)
             .buttonClickOnSound(SoundEvents.BLOCK_STONE_BUTTON_CLICK_ON)
             .register(new Identifier(CopperAndTuffBackport.MOD_ID, "copper"));
+    /*?} else {*/
+    /*// Same values as the Fabric builder above; BlockSetType.register is public on Forge.
+    public static final BlockSetType COPPER = BlockSetType.register(new BlockSetType(
+            new Identifier(CopperAndTuffBackport.MOD_ID, "copper").toString(),
+            true,
+            BlockSoundGroup.COPPER,
+            ModSounds.BLOCK_COPPER_DOOR_CLOSE,
+            ModSounds.BLOCK_COPPER_DOOR_OPEN,
+            ModSounds.BLOCK_COPPER_TRAPDOOR_CLOSE,
+            ModSounds.BLOCK_COPPER_TRAPDOOR_OPEN,
+            SoundEvents.BLOCK_METAL_PRESSURE_PLATE_CLICK_OFF,
+            SoundEvents.BLOCK_METAL_PRESSURE_PLATE_CLICK_ON,
+            SoundEvents.BLOCK_STONE_BUTTON_CLICK_OFF,
+            SoundEvents.BLOCK_STONE_BUTTON_CLICK_ON));*/
+    /*?}*/
 
+    private ModBlockSetTypes() {
+    }
 }

@@ -1,5 +1,6 @@
 package net.alternateearth.copperandtuffbackport.block;
 
+import net.alternateearth.copperandtuffbackport.util.ModOxidation;
 import net.minecraft.block.*;
 import net.minecraft.block.enums.DoubleBlockHalf;
 import net.minecraft.server.world.ServerWorld;
@@ -8,7 +9,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.WorldAccess;
 
-public class OxidizableDoorBlock extends DoorBlock implements Oxidizable {
+public class OxidizableDoorBlock extends DoorBlock implements ModOxidizable {
     private final OxidationLevel oxidationLevel;
 
     public OxidizableDoorBlock(BlockSetType type, Oxidizable.OxidationLevel oxidationLevel, Settings settings) {
@@ -24,7 +25,7 @@ public class OxidizableDoorBlock extends DoorBlock implements Oxidizable {
     }
 
     public boolean hasRandomTicks(BlockState state) {
-        return Oxidizable.getIncreasedOxidationBlock(state.getBlock()).isPresent();
+        return ModOxidation.getIncreasedOxidationBlock(state.getBlock()).isPresent();
     }
 
     @Override

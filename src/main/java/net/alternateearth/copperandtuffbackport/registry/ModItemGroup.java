@@ -1,31 +1,146 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 import net.minecraft.block.Blocks;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
+/*? if fabric {*/
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+/*?}*/
+/*? if forge {*/
+/*import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+*/
+/*?}*/
 
+/**
+ * This mod's own creative tab, plus where its items slot into the vanilla tabs.
+ * <p>
+ * The entry lists are written once against {@link TabEntries}; each loader adapts its own
+ * creative-tab API to it (Fabric's ItemGroupEvents, Forge's BuildCreativeModeTabContentsEvent).
+ */
 public class ModItemGroup {
-    public static final RegistryKey<ItemGroup> BACKPORT_MOD_ITEM_GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(),
+    public static final RegistryKey<ItemGroup> BACKPORT_MOD_ITEM_GROUP_KEY = RegistryKey.of(RegistryKeys.ITEM_GROUP,
             new Identifier(CopperAndTuffBackport.MOD_ID, "copper_and_tuff_backport"));
-    public static final ItemGroup BACKPORT_MOD_ITEM_GROUP = FabricItemGroup.builder()
+
+    /*? if fabric {*/
+    private static final ItemGroup.Builder BUILDER = FabricItemGroup.builder();
+    /*?} else {*/
+    /*private static final ItemGroup.Builder BUILDER = ItemGroup.builder();*/
+    /*?}*/
+
+    public static final ItemGroup BACKPORT_MOD_ITEM_GROUP = BUILDER
             .icon(() -> new ItemStack(ModCopperBlocks.CHISELED_COPPER))
             .displayName(Text.translatable("copperandtuffbackport.identifier"))
+            .entries((context, entries) -> addToMod(new TabEntries() {
+                @Override
+                public void add(ItemConvertible item) {
+                    entries.add(item);
+                }
+
+                @Override
+                public void addAfter(ItemConvertible after, ItemConvertible item) {
+                    entries.add(item);
+                }
+
+                @Override
+                public void addBefore(ItemConvertible before, ItemConvertible item) {
+                    entries.add(item);
+                }
+            }))
             .build();
-    public static void addToMod() {
 
-        Registry.register(Registries.ITEM_GROUP, BACKPORT_MOD_ITEM_GROUP_KEY, BACKPORT_MOD_ITEM_GROUP);
+    /** The subset of each loader's creative-tab API that the entry lists below use. */
+    public interface TabEntries {
+        void add(ItemConvertible item);
 
-        ItemGroupEvents.modifyEntriesEvent(BACKPORT_MOD_ITEM_GROUP_KEY).register(content -> {
+        void addAfter(ItemConvertible after, ItemConvertible item);
+
+        void addBefore(ItemConvertible before, ItemConvertible item);
+    }
+
+    public static void registerItemGroup() {
+        ModRegistrar.register(Registries.ITEM_GROUP, BACKPORT_MOD_ITEM_GROUP_KEY.getValue().getPath(), BACKPORT_MOD_ITEM_GROUP);
+    }
+
+    /** Adds this mod's items to the vanilla tab with the given key, if it is one this mod adds to. */
+    private static void addToVanillaTab(RegistryKey<ItemGroup> tab, TabEntries content) {
+        if (tab.equals(ItemGroups.COMBAT)) {
+            addToCombat(content);
+        } else if (tab.equals(ItemGroups.TOOLS)) {
+            addToTools(content);
+        } else if (tab.equals(ItemGroups.INGREDIENTS)) {
+            addToIngredients(content);
+        } else if (tab.equals(ItemGroups.BUILDING_BLOCKS)) {
+            addToBuildingBlocks(content);
+        } else if (tab.equals(ItemGroups.REDSTONE)) {
+            addToRedstoneBlocks(content);
+        } else if (tab.equals(ItemGroups.FUNCTIONAL)) {
+            addToFunctionalBlocks(content);
+        }
+    }
+
+    /*? if fabric {*/
+    public static void register() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> addToVanillaTab(ItemGroups.COMBAT, fabricEntries(entries)));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> addToVanillaTab(ItemGroups.TOOLS, fabricEntries(entries)));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> addToVanillaTab(ItemGroups.INGREDIENTS, fabricEntries(entries)));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> addToVanillaTab(ItemGroups.BUILDING_BLOCKS, fabricEntries(entries)));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.REDSTONE).register(entries -> addToVanillaTab(ItemGroups.REDSTONE, fabricEntries(entries)));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> addToVanillaTab(ItemGroups.FUNCTIONAL, fabricEntries(entries)));
+    }
+
+    private static TabEntries fabricEntries(FabricItemGroupEntries entries) {
+        return new TabEntries() {
+            @Override
+            public void add(ItemConvertible item) {
+                entries.add(item);
+            }
+
+            @Override
+            public void addAfter(ItemConvertible after, ItemConvertible item) {
+                entries.addAfter(after, item);
+            }
+
+            @Override
+            public void addBefore(ItemConvertible before, ItemConvertible item) {
+                entries.addBefore(before, item);
+            }
+        };
+    }
+    /*?}*/
+
+    /*? if forge {*/
+    /*public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
+        addToVanillaTab(event.getTabKey(), new TabEntries() {
+            @Override
+            public void add(ItemConvertible item) {
+                event.add(item);
+            }
+
+            @Override
+            public void addAfter(ItemConvertible after, ItemConvertible item) {
+                event.getEntries().putAfter(new ItemStack(after), new ItemStack(item), ItemGroup.StackVisibility.PARENT_AND_SEARCH_TABS);
+            }
+
+            @Override
+            public void addBefore(ItemConvertible before, ItemConvertible item) {
+                event.getEntries().putBefore(new ItemStack(before), new ItemStack(item), ItemGroup.StackVisibility.PARENT_AND_SEARCH_TABS);
+            }
+        });
+    }*/
+    /*?}*/
+
+    private static void addToMod(TabEntries content) {
             // Tools and Weapons
             content.add(ModCopperItems.COPPER_SWORD);
             content.add(ModCopperItems.COPPER_AXE);
@@ -132,11 +247,9 @@ public class ModItemGroup {
 
             // Trims
             content.add(ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
-        });
     }
 
-    public static void addToCombat() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(content -> {
+    private static void addToCombat(TabEntries content) {
             content.addAfter(Items.LEATHER_BOOTS, ModCopperItems.COPPER_HELMET);
             content.addAfter(ModCopperItems.COPPER_HELMET, ModCopperItems.COPPER_CHESTPLATE);
             content.addAfter(ModCopperItems.COPPER_CHESTPLATE, ModCopperItems.COPPER_LEGGINGS);
@@ -146,28 +259,21 @@ public class ModItemGroup {
 
             content.addAfter(Items.STONE_SWORD, ModCopperItems.COPPER_SWORD);
             content.addAfter(Items.STONE_AXE, ModCopperItems.COPPER_AXE);
-        });
     }
 
-    public static void addToTools() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
+    private static void addToTools(TabEntries content) {
             content.addAfter(Items.STONE_HOE, ModCopperItems.COPPER_SHOVEL);
             content.addAfter(ModCopperItems.COPPER_SHOVEL, ModCopperItems.COPPER_PICKAXE);
             content.addAfter(ModCopperItems.COPPER_PICKAXE, ModCopperItems.COPPER_AXE);
             content.addAfter(ModCopperItems.COPPER_AXE, ModCopperItems.COPPER_HOE);
-        });
     }
 
-    public static void addToIngredients() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(content -> {
+    private static void addToIngredients(TabEntries content) {
             content.addAfter(Items.IRON_NUGGET, ModCopperItems.COPPER_NUGGET);
             content.addAfter(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE, ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
-        });
     }
 
-    public static void addToBuildingBlocks() {
-
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> {
+    private static void addToBuildingBlocks(TabEntries content) {
 
             content.addAfter(Blocks.COPPER_BLOCK, ModCopperBlocks.CHISELED_COPPER);
             content.addBefore(Blocks.CUT_COPPER, ModCopperBlocks.COPPER_GRATE);
@@ -253,22 +359,16 @@ public class ModItemGroup {
             content.addAfter(ModTuffBlocks.TUFF_BRICK_SLAB, ModTuffBlocks.TUFF_BRICK_WALL);
             content.addAfter(ModTuffBlocks.TUFF_BRICK_WALL, ModTuffBlocks.CHISELED_TUFF_BRICKS);
 
-        });
     }
 
-    public static void addToRedstoneBlocks() {
-
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.REDSTONE).register(content -> {
+    private static void addToRedstoneBlocks(TabEntries content) {
             content.addAfter(Blocks.TARGET, ModCopperBlocks.WAXED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_COPPER_BULB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
-        });
     }
 
-    public static void addToFunctionalBlocks() {
-
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> {
+    private static void addToFunctionalBlocks(TabEntries content) {
             content.addAfter(Blocks.SOUL_TORCH, ModCopperItems.COPPER_TORCH);
 
             content.addAfter(Blocks.SOUL_LANTERN, ModCopperBlocks.COPPER_LANTERN);
@@ -297,7 +397,5 @@ public class ModItemGroup {
             content.addAfter(ModCopperBlocks.WAXED_COPPER_BULB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
-        });
     }
-
 }
