@@ -4,8 +4,7 @@ build/
 out/
 classes/
 bin/
-src/main/generated/yarn/.cache
-src/main/generated/mojmap/.cache
+versions/data/*/src/main/generated/.cache/
 
 # eclipse
 *.launch

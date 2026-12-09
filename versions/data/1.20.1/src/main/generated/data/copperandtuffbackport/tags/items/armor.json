@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "copperandtuffbackport:copper_chestplate",
+    "copperandtuffbackport:copper_helmet",
+    "copperandtuffbackport:copper_leggings",
+    "copperandtuffbackport:copper_boots"
+  ]
+}

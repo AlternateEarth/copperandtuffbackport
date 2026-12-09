@@ -1,5 +1,6 @@
 import gg.meza.stonecraft.mod
 import org.gradle.api.tasks.bundling.AbstractArchiveTask
+import org.gradle.language.jvm.tasks.ProcessResources
 
 plugins {
     id("gg.meza.stonecraft")
@@ -9,6 +10,33 @@ java {
     // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the
     // "build" task if it is present. If you remove this, sources will not be generated.
     withSourcesJar()
+}
+
+// Data is split per Minecraft version, because recipe/advancement/loot-table/tag formats and
+// folder names changed at 1.21 (see docs/CONTRIBUTING.md):
+//  - versions/data/<mc>/src/main/generated: Fabric datagen output (./gradlew :<mc>-fabric:runDatagen),
+//    checked in and shared with every loader for that Minecraft version.
+//  - versions/data/<mc>/src/main/resources: hand-written data for that version only.
+val versionDataDir = rootProject.layout.projectDirectory.dir("versions/data/${mod.minecraftVersion}/src/main")
+
+modSettings {
+    generatedResources = versionDataDir.dir("generated")
+}
+
+// Stonecraft only auto-adds generatedResources for Forge-like targets; Fabric needs it added
+// explicitly or the datagen output drops out of the built jar.
+if (mod.isFabric) {
+    sourceSets.main {
+        resources.srcDir(modSettings.generatedResources)
+    }
+}
+sourceSets.main {
+    resources.srcDir(versionDataDir.dir("resources"))
+}
+
+// Fabric datagen keeps its own bookkeeping in a .cache folder inside the output directory.
+tasks.named<ProcessResources>("processResources") {
+    exclude(".cache/**")
 }
 
 tasks.named<Jar>("jar") {

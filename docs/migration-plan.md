@@ -122,11 +122,11 @@ Verify: `./gradlew build` (both targets) — passes. Still to do, real-install t
    - `Identifier(ns, path)` constructor → `Identifier.of(...)`.
    - `LootTableEvents.MODIFY` callback signature changed (registry key + source + registries).
    - Item/block settings: Fabric's settings classes are gone (already removed in Phase 2).
-4. **Data format split** (same approach as EIF's `versions/data/`):
-   - `versions/data/1.20.1/…`: today's `recipes/`, `advancements/`, `loot_tables/`, `tags/blocks|items` files.
-   - `versions/data/1.21.1-plus/…`: singular folder names (`recipe/`, `advancement/`, `loot_table/`, `tags/block|item`), recipe results `"item"` → `"id"`, convention tag `c:copper_nuggets` → `c:nuggets/copper`.
-   - Wire both in `build.gradle.kts` exactly like EIF's `recipeGeneratedResources`/`lootTableResources`/`tagResources`.
-   - Decided: add Fabric datagen (`CopperAndTuffBackportDataGenerator` with recipe, loot table, tag and advancement providers) rather than converting ~400 JSON files by hand. It generates both format groups, and the CI `verify-datagen` step from EIF then keeps them honest.
+4. **Data format split.** Done in Phase 3a, slightly differently from EIF: Fabric datagen (`CopperAndTuffBackportDataGenerator` with recipe, block loot table and block/item tag providers) writes straight into a per-version folder, so no shared output directory and no copying step.
+   - `versions/data/<mc>/src/main/generated/`: datagen output (`modSettings.generatedResources`), committed. 1.20.1 reproduces the old hand-written JSON exactly (checked file by file; the only differences are omitted defaults such as `"count": 1`, consistent recipe-book categories, and new unlock advancements for the three nugget recipes that had none).
+   - `versions/data/<mc>/src/main/resources/`: hand-written per-version data (the bolt `trim_pattern`, which 1.21.1 doesn't need).
+   - Both are resource dirs for every loader of that Minecraft version (`build.gradle.kts`). The 1.21.1 run will produce the singular folder names, `"id"` results and `c:nuggets/copper` by itself, as long as the provider code is gated where the API differs.
+   - CI `verify-datagen` wipes each generated folder, reruns datagen and fails on any `git status` change. How-to: `docs/CONTRIBUTING.md`, "Generated data".
 5. NeoForge specifics: `META-INF/neoforge.mods.toml`; oxidation/waxing through the `neoforge:oxidizables` / `neoforge:waxables` data maps (verify they exist in 21.1.248) instead of the Forge events; `neoforge:add_table` loot modifiers.
 6. **World upgrade path.** A 1.20.1 world with `copperandtuffbackport:copper_bulb` etc. opened on 1.21.1 would lose those blocks. Register registry aliases from the mod IDs to the vanilla IDs (`minecraft:copper_bulb`, `minecraft:tuff_bricks`, …) on `>=1.21`. Confirm the alias API on each loader before relying on it. Call it out in the changelog either way.
 

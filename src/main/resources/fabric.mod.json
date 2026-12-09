@@ -14,7 +14,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackport"],
-    "client": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackportClient"]
+    "client": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackportClient"],
+    "fabric-datagen": ["net.alternateearth.copperandtuffbackport.CopperAndTuffBackportDataGenerator"]
   },
   "depends": {
     "fabricloader": ">=0.18.4",
