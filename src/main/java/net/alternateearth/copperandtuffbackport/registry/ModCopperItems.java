@@ -4,11 +4,16 @@ import net.alternateearth.copperandtuffbackport.item.ModCopperArmorMaterial;
 import net.alternateearth.copperandtuffbackport.item.ModCopperToolMaterial;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
+/*? if >=1.21 {*/
+/*import net.minecraft.registry.entry.RegistryEntry;
+*/
+/*?}*/
 import net.minecraft.util.math.Direction;
 
 public class ModCopperItems {
         private static final float PLAYER_DEFAULT_ATTACK_SPEED_INVERSE = -4F;
 
+        /*? if <1.21 {*/
         public static final ModCopperArmorMaterial COPPER_ARMOR_MATERIAL = new ModCopperArmorMaterial();
         public static final ModCopperToolMaterial COPPER_TOOL_MATERIAL = new ModCopperToolMaterial();
 
@@ -32,6 +37,34 @@ public class ModCopperItems {
         public static final Item COPPER_AXE = new AxeItem(COPPER_TOOL_MATERIAL, 7, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 0.8F, new Item.Settings());
         public static final Item COPPER_SHOVEL = new ShovelItem(COPPER_TOOL_MATERIAL, 1.5F, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1F, new Item.Settings());
         public static final Item COPPER_HOE = new HoeItem(COPPER_TOOL_MATERIAL, -1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 2F, new Item.Settings());
+        /*?} else {*/
+        /*public static final RegistryEntry<ArmorMaterial> COPPER_ARMOR_MATERIAL = ModCopperArmorMaterial.register();
+        public static final ModCopperToolMaterial COPPER_TOOL_MATERIAL = new ModCopperToolMaterial();
+
+        public static final Item COPPER_HELMET = armor(ArmorItem.Type.HELMET);
+        public static final Item COPPER_BOOTS = armor(ArmorItem.Type.BOOTS);
+        public static final Item COPPER_LEGGINGS = armor(ArmorItem.Type.LEGGINGS);
+        public static final Item COPPER_CHESTPLATE = armor(ArmorItem.Type.CHESTPLATE);
+
+        public static final Item COPPER_HORSE_ARMOR = new AnimalArmorItem(COPPER_ARMOR_MATERIAL, AnimalArmorItem.Type.EQUESTRIAN, false, new Item.Settings().maxCount(1));
+
+        // Same damage bonuses and attack speeds as the older version above.
+        public static final Item COPPER_SWORD = new SwordItem(COPPER_TOOL_MATERIAL, new Item.Settings()
+                        .attributeModifiers(SwordItem.createAttributeModifiers(COPPER_TOOL_MATERIAL, 3, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.6F)));
+        public static final Item COPPER_PICKAXE = new PickaxeItem(COPPER_TOOL_MATERIAL, new Item.Settings()
+                        .attributeModifiers(MiningToolItem.createAttributeModifiers(COPPER_TOOL_MATERIAL, 1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1.2F)));
+        public static final Item COPPER_AXE = new AxeItem(COPPER_TOOL_MATERIAL, new Item.Settings()
+                        .attributeModifiers(MiningToolItem.createAttributeModifiers(COPPER_TOOL_MATERIAL, 7, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 0.8F)));
+        public static final Item COPPER_SHOVEL = new ShovelItem(COPPER_TOOL_MATERIAL, new Item.Settings()
+                        .attributeModifiers(MiningToolItem.createAttributeModifiers(COPPER_TOOL_MATERIAL, 1.5F, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 1F)));
+        public static final Item COPPER_HOE = new HoeItem(COPPER_TOOL_MATERIAL, new Item.Settings()
+                        .attributeModifiers(MiningToolItem.createAttributeModifiers(COPPER_TOOL_MATERIAL, -1, PLAYER_DEFAULT_ATTACK_SPEED_INVERSE + 2F)));
+
+        private static Item armor(ArmorItem.Type type) {
+                return new ArmorItem(COPPER_ARMOR_MATERIAL, type,
+                                new Item.Settings().maxDamage(type.getMaxDamage(ModCopperArmorMaterial.DURABILITY_MULTIPLIER)));
+        }*/
+        /*?}*/
 
         public static final Item COPPER_NUGGET = new Item(new Item.Settings());
 

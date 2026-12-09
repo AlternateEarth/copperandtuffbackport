@@ -5,8 +5,10 @@ import net.alternateearth.copperandtuffbackport.registry.ModCopperItems;
 import net.alternateearth.copperandtuffbackport.registry.ModItemGroup;
 import net.alternateearth.copperandtuffbackport.registry.ModParticles;
 import net.alternateearth.copperandtuffbackport.registry.ModSounds;
+/*? if <1.21 {*/
 import net.alternateearth.copperandtuffbackport.registry.ModTrimItems;
 import net.alternateearth.copperandtuffbackport.registry.ModTuffBlocks;
+/*?}*/
 import net.alternateearth.copperandtuffbackport.util.ModLootSpawn;
 import net.alternateearth.copperandtuffbackport.util.ModOxidation;
 /*? if fabric {*/
@@ -21,13 +23,22 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 */
 /*?}*/
+/*? if neoforge {*/
+/*import net.alternateearth.copperandtuffbackport.registry.ModRegistrar;
+import net.alternateearth.copperandtuffbackport.util.ModLegacyAliases;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+*/
+/*?}*/
 
 /**
  * Main (common) entrypoint, running on both client and dedicated server.
- * Fabric calls {@link #onInitialize}; Forge constructs this class and registration is driven by
- * {@code RegisterEvent} through {@link ModRegistrar}.
+ * Fabric calls {@code onInitialize}; Forge and NeoForge construct this class, and registration is
+ * driven by their {@code RegisterEvent} through {@code ModRegistrar}.
  */
-/*? if forge {*/
+/*? if forgeLike {*/
 /*@Mod(CopperAndTuffBackport.MOD_ID)*/
 /*?}*/
 /*? if fabric {*/
@@ -45,6 +56,19 @@ public class CopperAndTuffBackport implements ModInitializer {
     /*public CopperAndTuffBackport() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addListener(ModRegistrar::onRegister);
+        modEventBus.addListener(ModItemGroup::onBuildCreativeTabContents);
+        ModLootSpawn.register();
+        ModOxidation.register();
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            CopperAndTuffBackportClient.register(modEventBus);
+        }
+    }*/
+    /*?}*/
+
+    /*? if neoforge {*/
+    /*public CopperAndTuffBackport(IEventBus modEventBus) {
+        modEventBus.addListener(ModRegistrar::onRegister);
+        modEventBus.addListener(ModLegacyAliases::onRegister);
         modEventBus.addListener(ModItemGroup::onBuildCreativeTabContents);
         ModLootSpawn.register();
         ModOxidation.register();
@@ -75,9 +99,11 @@ public class CopperAndTuffBackport implements ModInitializer {
         ModSounds.registerSounds();
         ModParticles.registerParticles();
         ModCopperBlocks.registerBlocks();
-        ModTuffBlocks.registerBlocks();
         ModCopperItems.registerItems();
+        /*? if <1.21 {*/
+        ModTuffBlocks.registerBlocks();
         ModTrimItems.registerItems();
+        /*?}*/
         ModItemGroup.registerItemGroup();
     }
 }

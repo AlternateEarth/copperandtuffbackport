@@ -1,5 +1,7 @@
 package net.alternateearth.copperandtuffbackport.block;
 
+// Vanilla has this content from 1.21 on, so this file only builds for older versions.
+/*? if <1.21 {*/
 import net.alternateearth.copperandtuffbackport.util.ModOxidation;
 import net.minecraft.block.BlockSetType;
 import net.minecraft.block.BlockState;
@@ -31,3 +33,4 @@ public class OxidizableTrapdoorBlock extends TrapdoorBlock implements ModOxidiza
         return this.oxidationLevel;
     }
 }
+/*?}*/

@@ -2,11 +2,12 @@
 
 ## Summary
 
-Backports the Copper and Tuff blocks due to be implemented in 1.21 to older versions of MC.
+Backports the copper and tuff blocks from Minecraft 1.21 (Tricky Trials) and the copper gear from 1.21.9 (the Copper Age) to older versions of Minecraft.
 
-| Minecraft | Loaders        |
-|-----------|----------------|
-| 1.20.1    | Fabric, Forge  |
+| Minecraft | Loaders           | Content                                                   |
+|-----------|-------------------|-----------------------------------------------------------|
+| 1.20.1    | Fabric, Forge     | Everything below                                          |
+| 1.21.1    | Fabric, NeoForge  | Copper Age content only (see [On 1.21.1](#on-1211))       |
 
 On Fabric, [Fabric API](https://modrinth.com/mod/fabric-api) is required.
 
@@ -115,6 +116,12 @@ Original version created by [XanthianZ](https://github.com/xanthian), last updat
 - **Waxed** blocks are made by combining the unwaxed block with honeycomb, or crafted from waxed copper blocks where a recipe exists.
 - The **Bolt Armor Trim Smithing Template** is a smithing template for the bolt armor trim, which works on copper armor.
 
+### On 1.21.1
+
+Minecraft 1.21 already has chiseled copper, copper grates, bulbs, doors and trapdoors, the tuff variants and the bolt armor trim, so on 1.21.1 this mod only adds what vanilla gets later in 1.21.9: copper lanterns, chains and bars (every oxidation stage, waxed and unwaxed), the copper torch, copper nuggets, copper tools, copper armor and copper horse armor. Their recipes, loot and tags are the same as on 1.20.1, and the bolt template no longer drops from skeleton horses (vanilla has it in trial chambers).
+
+**Upgrading a 1.20.1 world to 1.21.1:** on NeoForge, this mod's old chiseled copper, grate, bulb, door, trapdoor, tuff and bolt template IDs are mapped to the vanilla blocks and items, so they carry over. Fabric 1.21.1 has no way to map registry IDs, so on Fabric those blocks and items are lost when the world is opened. Copper armor with the bolt trim loses the trim either way. Back up the world first.
+
 ### Loot
 
 Copper horse armor is added to these chest loot tables, one roll at the stated chance: simple dungeon 19.4%, desert pyramid 17%, nether bridge 17.9%, village weaponsmith 5.6%, end city treasure 4.6%, jungle temple 4.4%, stronghold corridor 2.5%. The bolt armor trim smithing template drops from skeleton horses at 25%.
@@ -136,11 +143,11 @@ XanthianZ if you want to take over this repository, please contact me.
 
 ## Local Development
 
-This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Current targets: **1.20.1 Fabric** and **1.20.1 Forge** (`1.20.1-fabric`, `1.20.1-forge`). The source lives once under `src/`, with loader-specific code in `/*? if fabric {*/ ... /*?}*/`-style Stonecutter blocks.
+This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Current targets: **1.20.1 Fabric**, **1.20.1 Forge**, **1.21.1 Fabric** and **1.21.1 NeoForge** (`1.20.1-fabric`, `1.20.1-forge`, `1.21.1-fabric`, `1.21.1-neoforge`). The source lives once under `src/`, with loader- and version-specific code in `/*? if fabric {*/ ... /*?}*/` and `/*? if <1.21 {*/ ... /*?}*/`-style Stonecutter blocks. Recipes, loot tables and tags are generated; see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Requirements
 
-- **JDK 21** on `JAVA_HOME` to run Gradle.
+- **JDK 21** on `JAVA_HOME` to run Gradle (the 1.21.1 targets also compile with it).
 - **JDK 17** installed as well: the 1.20.1 targets compile against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
 - No local Gradle install is needed; the wrapper downloads Gradle 9.6.1. On Linux, make it executable first: `chmod +x gradlew`.
 
@@ -152,6 +159,8 @@ This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + A
 ./gradlew :1.20.1-fabric:runClient      # dev client for one target
 ./gradlew :1.20.1-fabric:deployToPrism  # copy the jar into a Prism instance named "1.20.1-fabric"
 ./gradlew :1.20.1-forge:deployToPrism   # same for Forge (its runClient crashes in Forge's own bootstrap, so test here)
+./gradlew :1.21.1-neoforge:deployToPrism # 1.21.1 NeoForge
+./gradlew :1.21.1-fabric:deployToPrism  # 1.21.1 Fabric (test in Prism; see Emerald Isle Flora's notes on its runClient)
 ```
 
 Built jars land in `versions/<target>/build/libs/`. Edit only `src/` - everything under `versions/<target>/` is generated.

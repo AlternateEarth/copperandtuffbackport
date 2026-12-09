@@ -20,4 +20,4 @@
 
 - [] Reviewed Code
 - [] Confirmed Build Works
-- [] Confirmed the mod loads in real 1.20.1 Fabric and Forge instances
+- [] Confirmed the mod loads in real 1.20.1 Fabric/Forge and 1.21.1 Fabric/NeoForge instances

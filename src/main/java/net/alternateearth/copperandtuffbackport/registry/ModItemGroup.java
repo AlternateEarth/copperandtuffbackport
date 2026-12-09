@@ -21,16 +21,21 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 /*import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 */
 /*?}*/
+/*? if neoforge {*/
+/*import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+*/
+/*?}*/
 
 /**
  * This mod's own creative tab, plus where its items slot into the vanilla tabs.
  * <p>
  * The entry lists are written once against {@link TabEntries}; each loader adapts its own
- * creative-tab API to it (Fabric's ItemGroupEvents, Forge's BuildCreativeModeTabContentsEvent).
+ * creative-tab API to it (Fabric's ItemGroupEvents, Forge's and NeoForge's
+ * BuildCreativeModeTabContentsEvent).
  */
 public class ModItemGroup {
     public static final RegistryKey<ItemGroup> BACKPORT_MOD_ITEM_GROUP_KEY = RegistryKey.of(RegistryKeys.ITEM_GROUP,
-            new Identifier(CopperAndTuffBackport.MOD_ID, "copper_and_tuff_backport"));
+            ModRegistrar.id("copper_and_tuff_backport"));
 
     /*? if fabric {*/
     private static final ItemGroup.Builder BUILDER = FabricItemGroup.builder();
@@ -39,7 +44,11 @@ public class ModItemGroup {
     /*?}*/
 
     public static final ItemGroup BACKPORT_MOD_ITEM_GROUP = BUILDER
+            /*? if <1.21 {*/
             .icon(() -> new ItemStack(ModCopperBlocks.CHISELED_COPPER))
+            /*?} else {*/
+            /*.icon(() -> new ItemStack(ModCopperBlocks.COPPER_LANTERN))*/
+            /*?}*/
             .displayName(Text.translatable("copperandtuffbackport.identifier"))
             .entries((context, entries) -> addToMod(new TabEntries() {
                 @Override
@@ -140,6 +149,47 @@ public class ModItemGroup {
     }*/
     /*?}*/
 
+    /*? if neoforge {*/
+    /*public static void onBuildCreativeTabContents(BuildCreativeModeTabContentsEvent event) {
+        addToVanillaTab(event.getTabKey(), new TabEntries() {
+            @Override
+            public void add(ItemConvertible item) {
+                event.add(item);
+            }
+
+            @Override
+            public void addAfter(ItemConvertible after, ItemConvertible item) {
+                insert(event, after, item, true);
+            }
+
+            @Override
+            public void addBefore(ItemConvertible before, ItemConvertible item) {
+                insert(event, before, item, false);
+            }
+        });
+    }
+
+    // NeoForge throws if the anchor isn't in the tab (Forge and Fabric append instead), so check
+    // each of the tab's two lists and fall back to appending, the same as the other loaders.
+    private static void insert(BuildCreativeModeTabContentsEvent event, ItemConvertible anchor, ItemConvertible item, boolean after) {
+        ItemStack anchorStack = new ItemStack(anchor);
+        ItemStack stack = new ItemStack(item);
+        insert(event, event.getParentEntries().contains(anchorStack), anchorStack, stack, after, ItemGroup.StackVisibility.PARENT_TAB_ONLY);
+        insert(event, event.getSearchEntries().contains(anchorStack), anchorStack, stack, after, ItemGroup.StackVisibility.SEARCH_TAB_ONLY);
+    }
+
+    private static void insert(BuildCreativeModeTabContentsEvent event, boolean anchorPresent, ItemStack anchor, ItemStack stack,
+                               boolean after, ItemGroup.StackVisibility visibility) {
+        if (!anchorPresent) {
+            event.add(stack, visibility);
+        } else if (after) {
+            event.insertAfter(anchor, stack, visibility);
+        } else {
+            event.insertBefore(anchor, stack, visibility);
+        }
+    }*/
+    /*?}*/
+
     private static void addToMod(TabEntries content) {
             // Tools and Weapons
             content.add(ModCopperItems.COPPER_SWORD);
@@ -168,6 +218,7 @@ public class ModItemGroup {
             content.add(ModCopperBlocks.WAXED_OXIDIZED_COPPER_LANTERN);
 
             // Blocks
+            /*? if <1.21 {*/
             content.add(ModCopperBlocks.CHISELED_COPPER);
             content.add(ModCopperBlocks.EXPOSED_CHISELED_COPPER);
             content.add(ModCopperBlocks.WEATHERED_CHISELED_COPPER);
@@ -212,6 +263,7 @@ public class ModItemGroup {
             content.add(ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
             content.add(ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
             content.add(ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
+            /*?}*/
 
             content.add(ModCopperBlocks.COPPER_CHAIN);
             content.add(ModCopperBlocks.EXPOSED_COPPER_CHAIN);
@@ -231,6 +283,7 @@ public class ModItemGroup {
             content.add(ModCopperBlocks.WAXED_WEATHERED_COPPER_BARS);
             content.add(ModCopperBlocks.WAXED_OXIDIZED_COPPER_BARS);
 
+            /*? if <1.21 {*/
             content.add(ModTuffBlocks.TUFF_STAIRS);
             content.add(ModTuffBlocks.TUFF_SLAB);
             content.add(ModTuffBlocks.TUFF_WALL);
@@ -244,9 +297,12 @@ public class ModItemGroup {
             content.add(ModTuffBlocks.TUFF_BRICK_SLAB);
             content.add(ModTuffBlocks.TUFF_BRICK_WALL);
             content.add(ModTuffBlocks.CHISELED_TUFF_BRICKS);
+            /*?}*/
 
             // Trims
+            /*? if <1.21 {*/
             content.add(ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
+            /*?}*/
     }
 
     private static void addToCombat(TabEntries content) {
@@ -270,80 +326,100 @@ public class ModItemGroup {
 
     private static void addToIngredients(TabEntries content) {
             content.addAfter(Items.IRON_NUGGET, ModCopperItems.COPPER_NUGGET);
+            /*? if <1.21 {*/
             content.addAfter(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE, ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
+            /*?}*/
     }
 
     private static void addToBuildingBlocks(TabEntries content) {
+            // Each oxidation stage: bars after the cut copper slab, the chain just before the next stage.
+            // Before 1.21 this mod also adds that stage's chiseled copper, grate, door, trapdoor and bulb,
+            // which vanilla has in the same places from 1.21 on.
 
+            content.addAfter(Blocks.CUT_COPPER_SLAB, ModCopperBlocks.COPPER_BARS);
+            content.addBefore(Blocks.EXPOSED_COPPER, ModCopperBlocks.COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.COPPER_BLOCK, ModCopperBlocks.CHISELED_COPPER);
             content.addBefore(Blocks.CUT_COPPER, ModCopperBlocks.COPPER_GRATE);
-            content.addAfter(Blocks.CUT_COPPER_SLAB, ModCopperBlocks.COPPER_BARS);
             content.addAfter(ModCopperBlocks.COPPER_BARS, ModCopperBlocks.COPPER_DOOR);
             content.addAfter(ModCopperBlocks.COPPER_DOOR, ModCopperBlocks.COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.COPPER_TRAPDOOR, ModCopperBlocks.COPPER_BULB);
-            content.addBefore(Blocks.EXPOSED_COPPER, ModCopperBlocks.COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.EXPOSED_CUT_COPPER_SLAB, ModCopperBlocks.EXPOSED_COPPER_BARS);
+            content.addBefore(Blocks.WEATHERED_COPPER, ModCopperBlocks.EXPOSED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.EXPOSED_COPPER, ModCopperBlocks.EXPOSED_CHISELED_COPPER);
             content.addBefore(Blocks.EXPOSED_CUT_COPPER, ModCopperBlocks.EXPOSED_COPPER_GRATE);
-            content.addAfter(Blocks.EXPOSED_CUT_COPPER_SLAB, ModCopperBlocks.EXPOSED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.EXPOSED_COPPER_BARS, ModCopperBlocks.EXPOSED_COPPER_DOOR);
             content.addAfter(ModCopperBlocks.EXPOSED_COPPER_DOOR, ModCopperBlocks.EXPOSED_COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.EXPOSED_COPPER_TRAPDOOR, ModCopperBlocks.EXPOSED_COPPER_BULB);
-            content.addBefore(Blocks.WEATHERED_COPPER, ModCopperBlocks.EXPOSED_COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.WEATHERED_CUT_COPPER_SLAB, ModCopperBlocks.WEATHERED_COPPER_BARS);
+            content.addBefore(Blocks.OXIDIZED_COPPER, ModCopperBlocks.WEATHERED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.WEATHERED_COPPER, ModCopperBlocks.WEATHERED_CHISELED_COPPER);
             content.addBefore(Blocks.WEATHERED_CUT_COPPER, ModCopperBlocks.WEATHERED_COPPER_GRATE);
-            content.addAfter(Blocks.WEATHERED_CUT_COPPER_SLAB, ModCopperBlocks.WEATHERED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.WEATHERED_COPPER_BARS, ModCopperBlocks.WEATHERED_COPPER_DOOR);
             content.addAfter(ModCopperBlocks.WEATHERED_COPPER_DOOR, ModCopperBlocks.WEATHERED_COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.WEATHERED_COPPER_TRAPDOOR, ModCopperBlocks.WEATHERED_COPPER_BULB);
-            content.addBefore(Blocks.OXIDIZED_COPPER, ModCopperBlocks.WEATHERED_COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.OXIDIZED_CUT_COPPER_SLAB, ModCopperBlocks.OXIDIZED_COPPER_BARS);
+            content.addBefore(Blocks.WAXED_COPPER_BLOCK, ModCopperBlocks.OXIDIZED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.OXIDIZED_COPPER, ModCopperBlocks.OXIDIZED_CHISELED_COPPER);
             content.addBefore(Blocks.OXIDIZED_CUT_COPPER, ModCopperBlocks.OXIDIZED_COPPER_GRATE);
-            content.addAfter(Blocks.OXIDIZED_CUT_COPPER_SLAB, ModCopperBlocks.OXIDIZED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.OXIDIZED_COPPER_BARS, ModCopperBlocks.OXIDIZED_COPPER_DOOR);
             content.addAfter(ModCopperBlocks.OXIDIZED_COPPER_DOOR, ModCopperBlocks.OXIDIZED_COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.OXIDIZED_COPPER_TRAPDOOR, ModCopperBlocks.OXIDIZED_COPPER_BULB);
-            content.addBefore(Blocks.WAXED_COPPER_BLOCK, ModCopperBlocks.OXIDIZED_COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.WAXED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_COPPER_BARS);
+            content.addBefore(Blocks.WAXED_EXPOSED_COPPER, ModCopperBlocks.WAXED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.WAXED_COPPER_BLOCK, ModCopperBlocks.WAXED_CHISELED_COPPER);
             content.addBefore(Blocks.WAXED_CUT_COPPER, ModCopperBlocks.WAXED_COPPER_GRATE);
-            content.addAfter(Blocks.WAXED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.WAXED_COPPER_BARS, ModCopperBlocks.WAXED_COPPER_DOOR);
             content.addAfter(ModCopperBlocks.WAXED_COPPER_DOOR, ModCopperBlocks.WAXED_COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.WAXED_COPPER_TRAPDOOR, ModCopperBlocks.WAXED_COPPER_BULB);
-            content.addBefore(Blocks.WAXED_EXPOSED_COPPER, ModCopperBlocks.WAXED_COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BARS);
+            content.addBefore(Blocks.WAXED_WEATHERED_COPPER, ModCopperBlocks.WAXED_EXPOSED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.WAXED_EXPOSED_COPPER, ModCopperBlocks.WAXED_EXPOSED_CHISELED_COPPER);
             content.addBefore(Blocks.WAXED_EXPOSED_CUT_COPPER, ModCopperBlocks.WAXED_EXPOSED_COPPER_GRATE);
-            content.addAfter(Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_BARS, ModCopperBlocks.WAXED_EXPOSED_COPPER_DOOR);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_DOOR, ModCopperBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_TRAPDOOR, ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
-            content.addBefore(Blocks.WAXED_WEATHERED_COPPER, ModCopperBlocks.WAXED_EXPOSED_COPPER_CHAIN);
+            /*?}*/
 
+            content.addAfter(Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BARS);
+            content.addBefore(Blocks.WAXED_OXIDIZED_COPPER, ModCopperBlocks.WAXED_WEATHERED_COPPER_CHAIN);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.WAXED_WEATHERED_COPPER, ModCopperBlocks.WAXED_WEATHERED_CHISELED_COPPER);
             content.addBefore(Blocks.WAXED_WEATHERED_CUT_COPPER, ModCopperBlocks.WAXED_WEATHERED_COPPER_GRATE);
-            content.addAfter(Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_BARS, ModCopperBlocks.WAXED_WEATHERED_COPPER_DOOR);
-            content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_DOOR,
-                    ModCopperBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR);
-            content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR,
-                    ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
-            content.addBefore(Blocks.WAXED_OXIDIZED_COPPER, ModCopperBlocks.WAXED_WEATHERED_COPPER_CHAIN);
+            content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_DOOR, ModCopperBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR);
+            content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_TRAPDOOR, ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
+            /*?}*/
 
+            content.addAfter(Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BARS);
+            /*? if <1.21 {*/
             content.addAfter(Blocks.WAXED_OXIDIZED_COPPER, ModCopperBlocks.WAXED_OXIDIZED_CHISELED_COPPER);
             content.addBefore(Blocks.WAXED_OXIDIZED_CUT_COPPER, ModCopperBlocks.WAXED_OXIDIZED_COPPER_GRATE);
-            content.addAfter(Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BARS);
             content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_BARS, ModCopperBlocks.WAXED_OXIDIZED_COPPER_DOOR);
-            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_DOOR,
-                    ModCopperBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR);
-            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR,
-                    ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
-            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB,
-                    ModCopperBlocks.WAXED_OXIDIZED_COPPER_CHAIN);
+            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_DOOR, ModCopperBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR);
+            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_TRAPDOOR, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
+            content.addAfter(ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_CHAIN);
+            /*?} else {*/
+            /*content.addAfter(Blocks.WAXED_OXIDIZED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_CHAIN);*/
+            /*?}*/
 
+            // Tuff variants are vanilla from 1.21 on.
+            /*? if <1.21 {*/
             content.addAfter(Blocks.REINFORCED_DEEPSLATE, Blocks.TUFF);
             content.addAfter(Blocks.TUFF, ModTuffBlocks.TUFF_STAIRS);
             content.addAfter(ModTuffBlocks.TUFF_STAIRS, ModTuffBlocks.TUFF_SLAB);
@@ -358,14 +434,16 @@ public class ModItemGroup {
             content.addAfter(ModTuffBlocks.TUFF_BRICK_STAIRS, ModTuffBlocks.TUFF_BRICK_SLAB);
             content.addAfter(ModTuffBlocks.TUFF_BRICK_SLAB, ModTuffBlocks.TUFF_BRICK_WALL);
             content.addAfter(ModTuffBlocks.TUFF_BRICK_WALL, ModTuffBlocks.CHISELED_TUFF_BRICKS);
-
+            /*?}*/
     }
 
     private static void addToRedstoneBlocks(TabEntries content) {
+            /*? if <1.21 {*/
             content.addAfter(Blocks.TARGET, ModCopperBlocks.WAXED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_COPPER_BULB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
+            /*?}*/
     }
 
     private static void addToFunctionalBlocks(TabEntries content) {
@@ -389,6 +467,7 @@ public class ModItemGroup {
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_CHAIN, ModCopperBlocks.WAXED_WEATHERED_COPPER_CHAIN);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_CHAIN, ModCopperBlocks.WAXED_OXIDIZED_COPPER_CHAIN);
 
+            /*? if <1.21 {*/
             content.addAfter(Blocks.REDSTONE_LAMP, ModCopperBlocks.COPPER_BULB);
             content.addAfter(ModCopperBlocks.COPPER_BULB, ModCopperBlocks.EXPOSED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.EXPOSED_COPPER_BULB, ModCopperBlocks.WEATHERED_COPPER_BULB);
@@ -397,5 +476,6 @@ public class ModItemGroup {
             content.addAfter(ModCopperBlocks.WAXED_COPPER_BULB, ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_EXPOSED_COPPER_BULB, ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB);
             content.addAfter(ModCopperBlocks.WAXED_WEATHERED_COPPER_BULB, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BULB);
+            /*?}*/
     }
 }

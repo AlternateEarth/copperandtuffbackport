@@ -1,5 +1,7 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
+// Vanilla has this content from 1.21 on, so this file only builds for older versions.
+/*? if <1.21 {*/
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.SlabBlock;
@@ -48,3 +50,4 @@ public class ModTuffBlocks {
         ModRegistrar.register(Registries.ITEM, name, new BlockItem(block, new Item.Settings()));
     }
 }
+/*?}*/

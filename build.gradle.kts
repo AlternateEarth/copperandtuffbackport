@@ -39,6 +39,22 @@ tasks.named<ProcessResources>("processResources") {
     exclude(".cache/**")
 }
 
+// From 1.21 vanilla has chiseled copper, copper grates, bulbs, doors and trapdoors, the tuff
+// variants and the bolt trim, so the code doesn't register this mod's copies there. Leave out their
+// blockstates, models and textures too. Their sounds stay: sounds.json lists them, and a sound file
+// missing from it would be logged at every resource load.
+val vanillaHasTrickyTrialsContent = mod.minecraftVersion != "1.20.1"
+if (vanillaHasTrickyTrialsContent) {
+    tasks.named<ProcessResources>("processResources") {
+        listOf("chiseled_copper", "copper_door", "copper_trapdoor", "copper_grate", "copper_bulb", "tuff", "bolt").forEach { name ->
+            exclude("assets/copperandtuffbackport/blockstates/*$name*")
+            exclude("assets/copperandtuffbackport/models/**/*$name*")
+            exclude("assets/copperandtuffbackport/textures/**/*$name*")
+        }
+        exclude("assets/minecraft/atlases/armor_trims.json")
+    }
+}
+
 tasks.named<Jar>("jar") {
     from(rootProject.layout.projectDirectory.file("LICENSE")) {
         rename { "${it}_${mod.id}" }

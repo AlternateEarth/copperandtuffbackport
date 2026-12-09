@@ -3,11 +3,15 @@ package net.alternateearth.copperandtuffbackport.registry;
 import net.minecraft.registry.Registries;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.Identifier;
-import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
+/*? if >=1.21 {*/
+/*import net.minecraft.registry.entry.RegistryEntry;
+*/
+/*?}*/
 
 public class ModSounds {
 
+        // Tuff, copper bulb, door, grate and trapdoor sounds are vanilla from 1.21 on.
+        /*? if <1.21 {*/
         public static final SoundEvent BLOCK_TUFF_BRICKS_BREAK = register("block.tuff_bricks.break");
         public static final SoundEvent BLOCK_TUFF_BRICKS_FALL = register("block.tuff_bricks.fall");
         public static final SoundEvent BLOCK_TUFF_BRICKS_HIT = register("block.tuff_bricks.hit");
@@ -60,10 +64,13 @@ public class ModSounds {
                         ModSounds.BLOCK_COPPER_GRATE_BREAK, ModSounds.BLOCK_COPPER_GRATE_STEP,
                         ModSounds.BLOCK_COPPER_GRATE_PLACE,
                         ModSounds.BLOCK_COPPER_GRATE_HIT, ModSounds.BLOCK_COPPER_GRATE_FALL);
+        /*?} else {*/
+        /*public static final RegistryEntry<SoundEvent> COPPER_ARMOR_EQUIP = ModRegistrar.registerEntry(
+                        Registries.SOUND_EVENT, "item.copper_armor_equip", SoundEvent.of(ModRegistrar.id("item.copper_armor_equip")));*/
+        /*?}*/
 
         private static SoundEvent register(String name) {
-                Identifier id = new Identifier(CopperAndTuffBackport.MOD_ID, name);
-                return ModRegistrar.register(Registries.SOUND_EVENT, name, SoundEvent.of(id));
+                return ModRegistrar.register(Registries.SOUND_EVENT, name, SoundEvent.of(ModRegistrar.id(name)));
         }
 
         public static void registerSounds() {

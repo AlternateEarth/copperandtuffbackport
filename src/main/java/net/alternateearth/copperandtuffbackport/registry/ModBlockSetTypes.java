@@ -5,13 +5,14 @@ import net.minecraft.block.BlockSetType;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
-/*? if fabric {*/
+/*? if fabric && <1.21 {*/
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 /*?}*/
 
 public final class ModBlockSetTypes {
 
-    /*? if fabric {*/
+    // Copper doors and trapdoors are vanilla from 1.21 on; this class is empty there.
+    /*? if fabric && <1.21 {*/
     public static final BlockSetType COPPER = new BlockSetTypeBuilder()
             .openableByHand(true)
             .soundGroup(BlockSoundGroup.COPPER)
@@ -24,7 +25,8 @@ public final class ModBlockSetTypes {
             .buttonClickOffSound(SoundEvents.BLOCK_STONE_BUTTON_CLICK_OFF)
             .buttonClickOnSound(SoundEvents.BLOCK_STONE_BUTTON_CLICK_ON)
             .register(new Identifier(CopperAndTuffBackport.MOD_ID, "copper"));
-    /*?} else {*/
+    /*?}*/
+    /*? if forge {*/
     /*// Same values as the Fabric builder above; BlockSetType.register is public on Forge.
     public static final BlockSetType COPPER = BlockSetType.register(new BlockSetType(
             new Identifier(CopperAndTuffBackport.MOD_ID, "copper").toString(),

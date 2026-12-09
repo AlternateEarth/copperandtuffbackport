@@ -40,7 +40,7 @@ runs:
       if: inputs.verify-datagen == 'true'
       shell: bash
       run: |
-        for target in 1.20.1-fabric; do
+        for target in 1.20.1-fabric 1.21.1-fabric; do
           mc="${target%-*}"
           rm -rf "versions/data/$mc/src/main/generated"
           ./gradlew ":$target:runDatagen"

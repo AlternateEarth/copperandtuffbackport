@@ -1,5 +1,7 @@
 package net.alternateearth.copperandtuffbackport.block;
 
+// Vanilla has this content from 1.21 on, so this file only builds for older versions.
+/*? if <1.21 {*/
 import net.alternateearth.copperandtuffbackport.util.ModOxidation;
 import net.minecraft.block.*;
 import net.minecraft.block.enums.DoubleBlockHalf;
@@ -42,3 +44,4 @@ public class OxidizableDoorBlock extends DoorBlock implements ModOxidizable {
         return this.oxidationLevel;
     }
 }
+/*?}*/

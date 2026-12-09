@@ -32,6 +32,7 @@ NeoForge jars ship the data that the Fabric target generated.
 
    ```sh
    ./gradlew :1.20.1-fabric:runDatagen
+   ./gradlew :1.21.1-fabric:runDatagen
    ```
 
 3. Commit the provider change together with the regenerated files under `versions/data/`.

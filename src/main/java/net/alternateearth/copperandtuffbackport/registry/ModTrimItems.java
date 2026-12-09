@@ -1,5 +1,7 @@
 package net.alternateearth.copperandtuffbackport.registry;
 
+// Vanilla has this content from 1.21 on, so this file only builds for older versions.
+/*? if <1.21 {*/
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
@@ -16,3 +18,4 @@ public class ModTrimItems {
         ModRegistrar.register(Registries.ITEM, name, item);
     }
 }
+/*?}*/

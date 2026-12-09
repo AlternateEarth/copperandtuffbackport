@@ -1,6 +1,8 @@
 package net.alternateearth.copperandtuffbackport.data;
 
-/*? if fabric {*/
+// One full copy per Minecraft version range (the datagen API and output format change between them).
+// From 1.21 on only the Copper Age content is generated; vanilla has the rest.
+/*? if fabric && <1.21 {*/
 import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
 import net.alternateearth.copperandtuffbackport.registry.ModCopperBlocks;
 import net.alternateearth.copperandtuffbackport.registry.ModCopperItems;
@@ -22,10 +24,8 @@ import net.minecraft.util.Identifier;
 
 import java.util.function.Consumer;
 
-/**
- * Every recipe, plus the recipe-book unlock advancement datagen writes alongside each one.
- * Output is checked in under versions/data/<minecraft version>/src/main/generated.
- */
+// Every recipe, plus the recipe-book unlock advancement datagen writes alongside each one.
+// Output is checked in under versions/data/<minecraft version>/src/main/generated.
 public class ModRecipeProvider extends FabricRecipeProvider {
     public ModRecipeProvider(FabricDataOutput output) {
         super(output);
@@ -41,7 +41,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new Identifier(CopperAndTuffBackport.MOD_ID, path);
     }
 
-    /** Content vanilla added in 1.21: chiseled copper, grates, bulbs, doors, trapdoors, tuff, bolt trim. */
+    // Content vanilla added in 1.21: chiseled copper, grates, bulbs, doors, trapdoors, tuff, bolt trim.
     private static void generateTrickyTrialsBackports(Consumer<RecipeJsonProvider> exporter) {
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE, 2)
                 .pattern("#S#")
@@ -694,7 +694,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .offerTo(exporter, id("weathered_copper_trapdoor"));
     }
 
-    /** Content vanilla added in 1.21.9 (Copper Age): lanterns, chains, bars, tools, armor, nuggets, torch. */
+    // Content vanilla added in 1.21.9 (Copper Age): lanterns, chains, bars, tools, armor, nuggets, torch.
     private static void generateCopperAgeBackports(Consumer<RecipeJsonProvider> exporter) {
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_AXE, 1)
                 .pattern("XX")
@@ -914,4 +914,259 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .offerTo(exporter, id("waxed_weathered_copper_lantern_from_honeycomb"));
     }
 }
+/*?}*/
+/*? if fabric && >=1.21 {*/
+/*import net.alternateearth.copperandtuffbackport.CopperAndTuffBackport;
+import net.alternateearth.copperandtuffbackport.registry.ModCopperBlocks;
+import net.alternateearth.copperandtuffbackport.registry.ModCopperItems;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.data.server.recipe.CookingRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.RecipeExporter;
+import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.item.Items;
+import net.minecraft.recipe.Ingredient;
+import net.minecraft.recipe.book.RecipeCategory;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.util.Identifier;
+
+import java.util.concurrent.CompletableFuture;
+
+// Every recipe, plus the recipe-book unlock advancement datagen writes alongside each one.
+// Output is checked in under versions/data/<minecraft version>/src/main/generated.
+public class ModRecipeProvider extends FabricRecipeProvider {
+    public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+        super(output, registriesFuture);
+    }
+
+    @Override
+    public void generate(RecipeExporter exporter) {
+        generateCopperAgeBackports(exporter);
+    }
+
+    private static Identifier id(String path) {
+        return Identifier.of(CopperAndTuffBackport.MOD_ID, path);
+    }
+
+    // Content vanilla added in 1.21.9 (Copper Age): lanterns, chains, bars, tools, armor, nuggets, torch.
+    private static void generateCopperAgeBackports(RecipeExporter exporter) {
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_AXE, 1)
+                .pattern("XX")
+                .pattern("X#")
+                .pattern(" #")
+                .input('#', Items.STICK)
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_axe"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModCopperBlocks.COPPER_BARS, 16)
+                .pattern("###")
+                .pattern("###")
+                .input('#', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_bars"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_BOOTS, 1)
+                .pattern("X X")
+                .pattern("X X")
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_boots"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModCopperBlocks.COPPER_CHAIN, 1)
+                .pattern("N")
+                .pattern("I")
+                .pattern("N")
+                .input('N', ModTags.Items.COPPER_NUGGETS)
+                .input('I', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .criterion("has_copper_nugget", conditionsFromTag(ModTags.Items.COPPER_NUGGETS))
+                .offerTo(exporter, id("copper_chain"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_CHESTPLATE, 1)
+                .pattern("X X")
+                .pattern("XXX")
+                .pattern("XXX")
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_chestplate"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_HELMET, 1)
+                .pattern("XXX")
+                .pattern("X X")
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_helmet"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_HOE, 1)
+                .pattern("XX")
+                .pattern(" #")
+                .pattern(" #")
+                .input('#', Items.STICK)
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_hoe"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_HORSE_ARMOR, 1)
+                .pattern("  #")
+                .pattern("XWX")
+                .pattern("H H")
+                .input('#', ModCopperItems.COPPER_HELMET)
+                .input('X', Items.COPPER_INGOT)
+                .input('W', Items.WHITE_WOOL)
+                .input('H', ModCopperItems.COPPER_LEGGINGS)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_horse_armor"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, Items.COPPER_INGOT, 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .input('#', ModTags.Items.COPPER_NUGGETS)
+                .group("copper_ingot")
+                .criterion("has_copper_nugget", conditionsFromItem(ModCopperItems.COPPER_NUGGET))
+                .offerTo(exporter, id("copper_ingot_from_nugget"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModCopperBlocks.COPPER_LANTERN, 1)
+                .pattern("XXX")
+                .pattern("X#X")
+                .pattern("XXX")
+                .input('#', ModCopperItems.COPPER_TORCH)
+                .input('X', ModCopperItems.COPPER_NUGGET)
+                .criterion("has_copper_torch", conditionsFromItem(ModCopperItems.COPPER_TORCH))
+                .offerTo(exporter, id("copper_lantern"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_LEGGINGS, 1)
+                .pattern("XXX")
+                .pattern("X X")
+                .pattern("X X")
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_leggings"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, ModCopperItems.COPPER_NUGGET, 9)
+                .input(Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_nugget"));
+        CookingRecipeJsonBuilder.createBlasting(Ingredient.ofItems(ModCopperItems.COPPER_PICKAXE, ModCopperItems.COPPER_SHOVEL, ModCopperItems.COPPER_AXE, ModCopperItems.COPPER_HOE, ModCopperItems.COPPER_SWORD, ModCopperItems.COPPER_HELMET, ModCopperItems.COPPER_CHESTPLATE, ModCopperItems.COPPER_LEGGINGS, ModCopperItems.COPPER_BOOTS, ModCopperItems.COPPER_HORSE_ARMOR), RecipeCategory.MISC, ModCopperItems.COPPER_NUGGET, 0.1F, 100)
+                .criterion("has_copper_pickaxe", conditionsFromItem(ModCopperItems.COPPER_PICKAXE))
+                .criterion("has_copper_shovel", conditionsFromItem(ModCopperItems.COPPER_SHOVEL))
+                .criterion("has_copper_axe", conditionsFromItem(ModCopperItems.COPPER_AXE))
+                .criterion("has_copper_hoe", conditionsFromItem(ModCopperItems.COPPER_HOE))
+                .criterion("has_copper_sword", conditionsFromItem(ModCopperItems.COPPER_SWORD))
+                .criterion("has_copper_helmet", conditionsFromItem(ModCopperItems.COPPER_HELMET))
+                .criterion("has_copper_chestplate", conditionsFromItem(ModCopperItems.COPPER_CHESTPLATE))
+                .criterion("has_copper_leggings", conditionsFromItem(ModCopperItems.COPPER_LEGGINGS))
+                .criterion("has_copper_boots", conditionsFromItem(ModCopperItems.COPPER_BOOTS))
+                .criterion("has_copper_horse_armor", conditionsFromItem(ModCopperItems.COPPER_HORSE_ARMOR))
+                .offerTo(exporter, id("copper_nugget_from_blasting"));
+        CookingRecipeJsonBuilder.createSmelting(Ingredient.ofItems(ModCopperItems.COPPER_PICKAXE, ModCopperItems.COPPER_SHOVEL, ModCopperItems.COPPER_AXE, ModCopperItems.COPPER_HOE, ModCopperItems.COPPER_SWORD, ModCopperItems.COPPER_HELMET, ModCopperItems.COPPER_CHESTPLATE, ModCopperItems.COPPER_LEGGINGS, ModCopperItems.COPPER_BOOTS, ModCopperItems.COPPER_HORSE_ARMOR), RecipeCategory.MISC, ModCopperItems.COPPER_NUGGET, 0.1F, 200)
+                .criterion("has_copper_pickaxe", conditionsFromItem(ModCopperItems.COPPER_PICKAXE))
+                .criterion("has_copper_shovel", conditionsFromItem(ModCopperItems.COPPER_SHOVEL))
+                .criterion("has_copper_axe", conditionsFromItem(ModCopperItems.COPPER_AXE))
+                .criterion("has_copper_hoe", conditionsFromItem(ModCopperItems.COPPER_HOE))
+                .criterion("has_copper_sword", conditionsFromItem(ModCopperItems.COPPER_SWORD))
+                .criterion("has_copper_helmet", conditionsFromItem(ModCopperItems.COPPER_HELMET))
+                .criterion("has_copper_chestplate", conditionsFromItem(ModCopperItems.COPPER_CHESTPLATE))
+                .criterion("has_copper_leggings", conditionsFromItem(ModCopperItems.COPPER_LEGGINGS))
+                .criterion("has_copper_boots", conditionsFromItem(ModCopperItems.COPPER_BOOTS))
+                .criterion("has_copper_horse_armor", conditionsFromItem(ModCopperItems.COPPER_HORSE_ARMOR))
+                .offerTo(exporter, id("copper_nugget_from_smelting"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_PICKAXE, 1)
+                .pattern("XXX")
+                .pattern(" # ")
+                .pattern(" # ")
+                .input('#', Items.STICK)
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_pickaxe"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_SHOVEL, 1)
+                .pattern("X")
+                .pattern("#")
+                .pattern("#")
+                .input('#', Items.STICK)
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_shovel"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModCopperItems.COPPER_SWORD, 1)
+                .pattern("X")
+                .pattern("X")
+                .pattern("#")
+                .input('#', Items.STICK)
+                .input('X', Items.COPPER_INGOT)
+                .criterion("has_copper_ingot", conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter, id("copper_sword"));
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModCopperItems.COPPER_TORCH, 4)
+                .pattern("C")
+                .pattern("X")
+                .pattern("#")
+                .input('#', Items.STICK)
+                .input('C', ModTags.Items.COPPER_NUGGETS)
+                .input('X', Ingredient.ofItems(Items.COAL, Items.CHARCOAL))
+                .criterion("has_copper_nugget", conditionsFromTag(ModTags.Items.COPPER_NUGGETS))
+                .offerTo(exporter, id("copper_torch"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_COPPER_BARS, 1)
+                .input(ModCopperBlocks.COPPER_BARS)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_bar")
+                .criterion("has_copper_bars", conditionsFromItem(ModCopperBlocks.COPPER_BARS))
+                .offerTo(exporter, id("waxed_copper_bars_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_COPPER_CHAIN, 1)
+                .input(ModCopperBlocks.COPPER_CHAIN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_chain")
+                .criterion("has_copper_chain", conditionsFromItem(ModCopperBlocks.COPPER_CHAIN))
+                .offerTo(exporter, id("waxed_copper_chain_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_COPPER_LANTERN, 1)
+                .input(ModCopperBlocks.COPPER_LANTERN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_exposed_copwaxed_copper_lanternper_lantern")
+                .criterion("has_copper_lantern", conditionsFromItem(ModCopperBlocks.COPPER_LANTERN))
+                .offerTo(exporter, id("waxed_copper_lantern_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_EXPOSED_COPPER_BARS, 1)
+                .input(ModCopperBlocks.EXPOSED_COPPER_BARS)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_bar")
+                .criterion("has_exposed_copper_bars", conditionsFromItem(ModCopperBlocks.EXPOSED_COPPER_BARS))
+                .offerTo(exporter, id("waxed_exposed_copper_bars_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_EXPOSED_COPPER_CHAIN, 1)
+                .input(ModCopperBlocks.EXPOSED_COPPER_CHAIN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_chain")
+                .criterion("has_exposed_copper_chain", conditionsFromItem(ModCopperBlocks.EXPOSED_COPPER_CHAIN))
+                .offerTo(exporter, id("waxed_exposed_copper_chain_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_EXPOSED_COPPER_LANTERN, 1)
+                .input(ModCopperBlocks.EXPOSED_COPPER_LANTERN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_exposed_copper_lantern")
+                .criterion("has_exposed_copper_lantern", conditionsFromItem(ModCopperBlocks.EXPOSED_COPPER_LANTERN))
+                .offerTo(exporter, id("waxed_exposed_copper_lantern_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_OXIDIZED_COPPER_BARS, 1)
+                .input(ModCopperBlocks.OXIDIZED_COPPER_BARS)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_bar")
+                .criterion("has_oxidized_copper_bars", conditionsFromItem(ModCopperBlocks.OXIDIZED_COPPER_BARS))
+                .offerTo(exporter, id("waxed_oxidized_copper_bars_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_OXIDIZED_COPPER_CHAIN, 1)
+                .input(ModCopperBlocks.OXIDIZED_COPPER_CHAIN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_chain")
+                .criterion("has_oxidized_copper_chain", conditionsFromItem(ModCopperBlocks.OXIDIZED_COPPER_CHAIN))
+                .offerTo(exporter, id("waxed_oxidized_copper_chain_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_OXIDIZED_COPPER_LANTERN, 1)
+                .input(ModCopperBlocks.OXIDIZED_COPPER_LANTERN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_oxidized_copper_lantern")
+                .criterion("has_oxidized_copper_lantern", conditionsFromItem(ModCopperBlocks.OXIDIZED_COPPER_LANTERN))
+                .offerTo(exporter, id("waxed_oxidized_copper_lantern_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_WEATHERED_COPPER_BARS, 1)
+                .input(ModCopperBlocks.WEATHERED_COPPER_BARS)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_bar")
+                .criterion("has_weathered_copper_bars", conditionsFromItem(ModCopperBlocks.WEATHERED_COPPER_BARS))
+                .offerTo(exporter, id("waxed_weathered_copper_bars_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_WEATHERED_COPPER_CHAIN, 1)
+                .input(ModCopperBlocks.WEATHERED_COPPER_CHAIN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_copper_chain")
+                .criterion("has_weathered_copper_chain", conditionsFromItem(ModCopperBlocks.WEATHERED_COPPER_CHAIN))
+                .offerTo(exporter, id("waxed_weathered_copper_chain_from_honeycomb"));
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModCopperBlocks.WAXED_WEATHERED_COPPER_LANTERN, 1)
+                .input(ModCopperBlocks.WEATHERED_COPPER_LANTERN)
+                .input(Items.HONEYCOMB)
+                .group("waxed_weathered_copper_lantern")
+                .criterion("has_weathered_copper_lantern", conditionsFromItem(ModCopperBlocks.WEATHERED_COPPER_LANTERN))
+                .offerTo(exporter, id("waxed_weathered_copper_lantern_from_honeycomb"));
+    }
+}*/
 /*?}*/

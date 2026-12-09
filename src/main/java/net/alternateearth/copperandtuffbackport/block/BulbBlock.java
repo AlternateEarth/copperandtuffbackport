@@ -1,5 +1,7 @@
 package net.alternateearth.copperandtuffbackport.block;
 
+// Vanilla has this content from 1.21 on, so this file only builds for older versions.
+/*? if <1.21 {*/
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -65,3 +67,4 @@ public class BulbBlock extends Block {
         return world.getBlockState(pos).get(LIT) ? 15 : 0;
     }
 }
+/*?}*/

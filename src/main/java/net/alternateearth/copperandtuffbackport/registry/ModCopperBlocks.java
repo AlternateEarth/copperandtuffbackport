@@ -20,6 +20,8 @@ public class ModCopperBlocks {
 
     private static final int COPPER_TORCH_LIGHT_LEVEL = 12;
 
+    // Chiseled copper, doors, trapdoors, grates and bulbs are vanilla from 1.21 on.
+    /*? if <1.21 {*/
     public static final Block CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(COPPER_BLOCK));
     public static final Block EXPOSED_CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.EXPOSED, AbstractBlock.Settings.copy(EXPOSED_COPPER));
     public static final Block OXIDIZED_CHISELED_COPPER = new OxidizableCopperBlock(Oxidizable.OxidationLevel.OXIDIZED, AbstractBlock.Settings.copy(OXIDIZED_COPPER));
@@ -64,6 +66,7 @@ public class ModCopperBlocks {
     public static final Block WAXED_WEATHERED_COPPER_BULB = new BulbBlock(bulbSettings(MapColor.DARK_AQUA, 8));
     public static final Block OXIDIZED_COPPER_BULB = new OxidizableBulbBlock(Oxidizable.OxidationLevel.OXIDIZED, bulbSettings(MapColor.TEAL, 4));
     public static final Block WAXED_OXIDIZED_COPPER_BULB = new BulbBlock(bulbSettings(MapColor.TEAL, 4));
+    /*?}*/
 
     public static final Block COPPER_LANTERN = new OxidizableLanternBlock(Oxidizable.OxidationLevel.UNAFFECTED, AbstractBlock.Settings.copy(LANTERN));
     public static final Block WAXED_COPPER_LANTERN = new LanternBlock(AbstractBlock.Settings.copy(COPPER_LANTERN));
@@ -92,11 +95,17 @@ public class ModCopperBlocks {
     public static final Block WEATHERED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_BARS).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
     public static final Block WAXED_WEATHERED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_BARS));
 
+    /*? if <1.21 {*/
     public static final Block COPPER_TORCH = new TorchBlock(AbstractBlock.Settings.copy(Blocks.TORCH).luminance(state -> COPPER_TORCH_LIGHT_LEVEL), ModParticles.COPPER_FLAME);
     public static final Block COPPER_WALL_TORCH = new WallTorchBlock(AbstractBlock.Settings.copy(COPPER_TORCH), ModParticles.COPPER_FLAME);
+    /*?} else {*/
+    /*public static final Block COPPER_TORCH = new TorchBlock(ModParticles.COPPER_FLAME, AbstractBlock.Settings.copy(Blocks.TORCH).luminance(state -> COPPER_TORCH_LIGHT_LEVEL));
+    public static final Block COPPER_WALL_TORCH = new WallTorchBlock(ModParticles.COPPER_FLAME, AbstractBlock.Settings.copy(COPPER_TORCH));*/
+    /*?}*/
 
     public static void registerBlocks() {
 
+    /*? if <1.21 {*/
         register("chiseled_copper", CHISELED_COPPER);
         register("exposed_chiseled_copper", EXPOSED_CHISELED_COPPER);
         register("oxidized_chiseled_copper", OXIDIZED_CHISELED_COPPER);
@@ -141,6 +150,7 @@ public class ModCopperBlocks {
         register("waxed_exposed_copper_bulb", WAXED_EXPOSED_COPPER_BULB);
         register("waxed_oxidized_copper_bulb", WAXED_OXIDIZED_COPPER_BULB);
         register("waxed_weathered_copper_bulb", WAXED_WEATHERED_COPPER_BULB);
+    /*?}*/
 
         register("copper_lantern", COPPER_LANTERN);
         register("exposed_copper_lantern", EXPOSED_COPPER_LANTERN);
@@ -176,6 +186,7 @@ public class ModCopperBlocks {
     // Vanilla's AbstractBlock.Settings.copy() does not copy the spawning/solid/suffocation/vision
     // predicates (Fabric API's old FabricBlockSettings.copyOf() did). Each family that sets them
     // builds its settings here instead, so every oxidation stage and its waxed twin get them.
+    /*? if <1.21 {*/
     private static AbstractBlock.Settings grateSettings(MapColor color) {
         return AbstractBlock.Settings.create().strength(3.0F, 6.0F).sounds(ModSounds.COPPER_GRATE).mapColor(color).nonOpaque().requiresTool()
                 .allowsSpawning(ModCopperBlocks::never).solidBlock(ModCopperBlocks::never).suffocates(ModCopperBlocks::never).blockVision(ModCopperBlocks::never);
@@ -203,6 +214,7 @@ public class ModCopperBlocks {
     private static ToIntFunction<BlockState> litLightLevel(int litLevel) {
         return state -> state.get(Properties.LIT) ? litLevel : 0;
     }
+    /*?}*/
 
     private static void registerBlockOnly(String name, Block block) {
         ModRegistrar.register(Registries.BLOCK, name, block);
