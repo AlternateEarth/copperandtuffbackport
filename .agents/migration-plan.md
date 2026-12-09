@@ -1,0 +1,154 @@
+# Migration plan: Copper and Tuff Backport → Emerald Isle Flora standards
+
+Reference repo: `AlternateEarth/emerald-isle-flora` (EIF), as of its current `main`.
+
+## 1. Where the two repos stand today
+
+| Area | Copper and Tuff Backport (now) | Emerald Isle Flora (target standard) |
+|---|---|---|
+| Build tooling | Plain `fabric-loom`, Groovy `build.gradle` | Stonecraft `gg.meza.stonecraft` 1.12.5 + Stonecutter 0.9.7, Kotlin DSL (`*.gradle.kts`) |
+| Gradle / JDK | Gradle 9.6.1 wrapper, but `it.options.release = 17` and comments claim Loom 1.10 / JDK 17 | Gradle 9.6.1, JDK 21 to build, toolchains per target |
+| Targets | 1.20.1 Fabric only | 1.20.1 Fabric+Forge, 1.21.1 Fabric+NeoForge, 1.21.11 Fabric+NeoForge, 26.2 Fabric+NeoForge |
+| Per-version deps | `gradle.properties` | `versions/dependencies/<mc>.properties` |
+| Properties naming | `mod_version`, `maven_group=xanthian`, `archives_base_name` | `mod.id`, `mod.name`, `mod.version`, `mod.group=net.alternateearth`, `mod.description` |
+| Java package | `xanthian.copperandtuffbackport` | `net.alternateearth.<modid>` |
+| Data files | Hand-written JSON, 1.20.1 layout only (`recipes/`, `advancements/`, `loot_tables/`, `tags/blocks`) | Shared `src/main/resources` + per-format-group overrides in `versions/data/<group>/`; datagen output in `src/main/generated/{yarn,mojmap}` |
+| Loader metadata | `fabric.mod.json` only (old `"fabric"` dependency id) | `fabric.mod.json` + `META-INF/mods.toml` + `META-INF/neoforge.mods.toml`, templated per target |
+| Publishing | `Kir-Antipov/mc-publish`, Fabric 1.20.1 only, `MAX_GAME_VERSION=1.20.2` | Stonecraft `publishMods` (all targets in one run), changelog section taken from `CHANGELOG.md` |
+| CI action | `build-mod` defaults to Java 17, has **no** `verify-datagen` input (yet the workflows pass it) | Java 21, `verify-datagen` regenerates and diffs checked-in data |
+| Docs | `readme.md`, `docs/modding_reference.md` | `README.md`, `AGENTS.md`, `docs/CONTRIBUTING.md`, `CHANGELOG.md`, `.github/pull_request_template.md`, `modrinth/assets/` |
+| Dev tasks | none | `deployToPrism`, per-target `runClient`/`runServer`/`runDatagen` |
+| Unused deps | Cloth Config + Mod Menu in `build.gradle`, but no config code and not declared in `fabric.mod.json` | Used for a real config screen |
+
+## 2. The decision to make first: which targets make sense for a *backport*
+
+This mod backports content that vanilla now ships. Matching EIF's matrix row for row means
+shipping blocks that duplicate vanilla ones:
+
+| Content | Vanilla since | Still useful on 1.21.1? | On 1.21.11 / 26.2? |
+|---|---|---|---|
+| Chiseled copper, copper grate, bulb, door, trapdoor (all oxidation/wax stages) | 1.21 | No, vanilla has them | No |
+| All tuff variants (polished, bricks, chiseled, slabs/stairs/walls) | 1.21 | No | No |
+| Bolt armor trim | 1.21 | No | No |
+| Copper lantern, chain, bars (all stages) | 1.21.9 (Copper Age) | **Yes** | No |
+| Copper armor, tools, nugget, horse armor, torch | 1.21.9 | **Yes** | No |
+
+**Recommendation:** adopt EIF's tooling, layout and standards in full, but ship this matrix:
+
+| Minecraft | Loaders | Content |
+|---|---|---|
+| 1.20.1 | Fabric, Forge | Everything (as today) |
+| 1.21.1 | Fabric, NeoForge | Copper Age subset only (lantern, chain, bars, armor, tools, nugget, horse armor, torch) |
+| 1.21.11 | — | Not shipped: vanilla already has every item |
+| 26.2 | — | Not shipped: vanilla already has every item |
+
+The Stonecutter `settings.gradle.kts` is written the same way as EIF's, so adding a row
+later is a one-line change. If you want literally the same four versions, the 1.21.11 and
+26.2 jars would only contain the ID aliases in step 6.4; that is possible but has no player-facing content.
+
+**Mod ID stays `copperandtuffbackport`.** Changing it would delete every placed block in existing worlds.
+
+## 3. Phase 0 — Clean-up on the current single-target build (one small PR)
+
+Low risk, makes later diffs smaller:
+
+1. Rename `readme.md` → `README.md`.
+2. Fix `gradle.properties` comments that contradict the values (Loom 1.10/JDK 17 text vs `loom_version=1.17-SNAPSHOT`).
+3. Remove the unused Cloth Config and Mod Menu dependencies and repositories (no config code uses them). Re-add only if a config screen is wanted.
+4. `.github/actions/build-mod/action.yml`: default Java 21; add the `verify-datagen` input (no-op for now) so the workflows stop passing an undeclared input.
+5. `fabric.mod.json`: dependency id `fabric` → `fabric-api`; tighten `fabricloader`.
+6. Replace `.gitignore` with EIF's (adds `.agents/`, `run/`, generated `.cache` dirs; drops unrelated `*.jar` noise rules).
+7. Add `CHANGELOG.md` (Keep a Changelog, same header text as EIF) with a `## [1.4.0]` entry, and `.github/pull_request_template.md` (checklist naming this repo's targets).
+
+Verify: `./gradlew build` green; jar loads in a 1.20.1 Fabric instance.
+
+## 4. Phase 1 — Move to Stonecraft/Stonecutter with a single target (1.20.1-fabric)
+
+Goal: same jar as today, new build system. No new loaders or versions yet.
+
+1. Delete `build.gradle`, `settings.gradle`; add `settings.gradle.kts`, `stonecutter.gradle.kts`, `build.gradle.kts` modelled on EIF's (repositories, plugin versions, `deployToPrism`, `publishMods`, changelog extraction, LICENSE in jar).
+   `settings.gradle.kts` starts with only `mc("1.20.1", "fabric")`, `vcsVersion = "1.20.1-fabric"`.
+2. `gradle.properties` → EIF shape:
+   ```
+   mod.id=copperandtuffbackport
+   mod.name=Copper and Tuff Backport
+   mod.version=1.5.0
+   mod.group=net.alternateearth
+   mod.description=Backport of 1.21 Copper & Tuff features
+   ```
+   plus EIF's `systemProp` network-retry settings.
+3. Create `versions/dependencies/1.20.1.properties` by copying EIF's (same Fabric Loader 0.19.3, Fabric API 0.92.9+1.20.1, Yarn 1.20.1+build.10, Forge 1.20.1-47.4.10).
+4. Move the package `xanthian.copperandtuffbackport` → `net.alternateearth.copperandtuffbackport`; rename `Initialise`/`ClientInit` to `CopperAndTuffBackport`/`CopperAndTuffBackportClient`; update `fabric.mod.json` entrypoints. Rename the `util` grab-bag to EIF's packages: `registry/` (blocks, items, sounds, particles, block set types, item groups), `util/` (oxidation, loot).
+5. Template `fabric.mod.json` with `${version}`/`${minecraft_version}`-style tokens as Stonecraft expects (copy EIF's file shape).
+
+Verify: `./gradlew :1.20.1-fabric:build`; diff the new jar's contents against the Phase 0 jar (only package names should differ); `deployToPrism` into a 1.20.1-fabric instance and load an existing world: all blocks must still be present.
+
+## 5. Phase 2 — Add 1.20.1-forge
+
+Every Fabric API call this mod uses needs a Forge path, inside `/*? if fabric {*/ … /*?} else {*/ … /*?}*/` blocks:
+
+| Fabric API used now | Forge 1.20.1 replacement |
+|---|---|
+| `Registry.register` at init | `DeferredRegister` for blocks, items, sounds, particles (shared `register*` methods called from Fabric `onInitialize` and Forge registration events, as EIF does) |
+| `FabricBlockSettings`, `FabricItemSettings` | vanilla `AbstractBlock.Settings` / `Item.Settings` (works on both loaders; do this for Fabric too) |
+| `BlockSetTypeBuilder` | vanilla `BlockSetType` constructor + `BlockSetType.register` |
+| `OxidizableBlocksRegistry` | No Forge API. Keep a mod-owned oxidation/wax map (common code) used by our blocks' `getDegradationResult`; on Forge handle axe scraping/wax-off via `BlockEvent.BlockToolModificationEvent` (`ToolActions.AXE_SCRAPE`/`AXE_WAX_OFF`) and honeycomb waxing via `PlayerInteractEvent.RightClickBlock`. On Fabric keep `OxidizableBlocksRegistry`. |
+| `ItemGroupEvents`, `FabricItemGroup` | `BuildCreativeModeTabContentsEvent` + `DeferredRegister<ItemGroup>` |
+| `LootTableEvents.MODIFY` (horse armor, bolt template) | Global loot modifiers JSON under `data/copperandtuffbackport/loot_modifiers/` + `data/forge/loot_modifiers/global_loot_modifiers.json` |
+| `BlockRenderLayerMap` | `"render_type": "cutout"` in the block model JSON (grates, doors, trapdoors, lanterns, chains, bars, torch) |
+| `ParticleFactoryRegistry` | `RegisterParticleProvidersEvent` |
+| `FabricParticleTypes.simple()` | `new DefaultParticleType(false)` via `DeferredRegister` |
+
+Also: add `src/main/resources/META-INF/mods.toml` (copy EIF's, change IDs/text); add `modrinth` dependencies block (`fabric-api` on Fabric only).
+
+Verify: `./gradlew build` (both targets); real-install test in a 1.20.1-forge Prism instance (EIF's AGENTS.md notes `runClient` is broken on 1.20.1-forge, so use `deployToPrism`): oxidation over time, axe scrape, honeycomb wax, creative tab, horse armor loot, bolt template drop, copper torch particle, door/trapdoor sounds.
+
+## 6. Phase 3 — Add 1.21.1 Fabric + NeoForge (Copper Age subset)
+
+1. `versions/dependencies/1.21.1.properties`: copy EIF's (Fabric API 0.116.15+1.21.1, Yarn 1.21.1+build.3, NeoForge 21.1.248, `yarn_mappings_neoforge_patch=1.21+build.6`).
+2. **Gate content by version.** Wrap registration of the vanilla-in-1.21 content (chiseled copper, grates, bulbs, doors, trapdoors, all tuff, bolt trim) in `/*? if <1.21 {*/`. Follow EIF's rule: bound every version check explicitly (`>=1.21 && <1.21.9`-style), never a bare `>=`.
+3. **API changes 1.20.1 → 1.21.1** that affect the remaining content (verify each with `javap` against the real jars, per EIF's AGENTS.md):
+   - `ArmorMaterial` changed from an interface to a registered record (`RegistryEntry<ArmorMaterial>`). Rewrite `ModCopperArmorMaterial`.
+   - `HorseArmorItem` → `AnimalArmorItem`.
+   - `Identifier(ns, path)` constructor → `Identifier.of(...)`.
+   - `LootTableEvents.MODIFY` callback signature changed (registry key + source + registries).
+   - Item/block settings: Fabric's settings classes are gone (already removed in Phase 2).
+4. **Data format split** (same approach as EIF's `versions/data/`):
+   - `versions/data/1.20.1/…`: today's `recipes/`, `advancements/`, `loot_tables/`, `tags/blocks|items` files.
+   - `versions/data/1.21.1-plus/…`: singular folder names (`recipe/`, `advancement/`, `loot_table/`, `tags/block|item`), recipe results `"item"` → `"id"`, convention tag `c:copper_nuggets` → `c:nuggets/copper`.
+   - Wire both in `build.gradle.kts` exactly like EIF's `recipeGeneratedResources`/`lootTableResources`/`tagResources`.
+   - ~400 JSON files would have to be converted by hand. Better: add Fabric datagen (`CopperAndTuffBackportDataGenerator` with recipe, loot table, tag and advancement providers). It generates both format groups, and the CI `verify-datagen` step from EIF then keeps them honest. If that is too much for this phase, write a one-off conversion script and add datagen later.
+5. NeoForge specifics: `META-INF/neoforge.mods.toml`; oxidation/waxing through the `neoforge:oxidizables` / `neoforge:waxables` data maps (verify they exist in 21.1.248) instead of the Forge events; `neoforge:add_table` loot modifiers.
+6. **World upgrade path.** A 1.20.1 world with `copperandtuffbackport:copper_bulb` etc. opened on 1.21.1 would lose those blocks. Register registry aliases from the mod IDs to the vanilla IDs (`minecraft:copper_bulb`, `minecraft:tuff_bricks`, …) on `>=1.21`. Confirm the alias API on each loader before relying on it. Call it out in the changelog either way.
+
+Verify: full `./gradlew build`; real-install on 1.21.1-neoforge (and 1.21.1-fabric via Prism, since EIF notes its `runClient` is broken); open a 1.20.1 world that has every block and check the aliases worked.
+
+## 7. Phase 4 — CI, release, docs
+
+1. Copy EIF's three workflows + `build-mod` action; change the artifact name to `copper-and-tuff-backport-…` and paths to `versions/*/build/libs/*.jar`; `MODRINTH_ID: Cl2pHhNx`; keep `**/assets/modrinth/**` in `paths-ignore`.
+   `verify-datagen` runs one datagen per format group (e.g. `:1.20.1-fabric:runDatagen`, `:1.21.1-fabric:runDatagen`), never `chiseledDatagen` (EIF documents a race with parallel runs).
+2. Release: tag check reads `mod.version`; CHANGELOG section check; `./gradlew publishMods`; `gh release create` with all jars. Drop `mc-publish`.
+3. Docs:
+   - `README.md` restructured like EIF's (matrix table up front, content table, which items exist on which version, Requirements = JDK 21, build/run per target). Keep the XanthianZ credit and links.
+   - `AGENTS.md` adapted from EIF's: Stonecutter syntax and its three gotchas, package layout, conventions (one registry class per content type, `MOD_ID` constant, lang keys in the same PR, cutout via model JSON on Forge/NeoForge, oxidation pairs registered in one place, loot changes on every loader), verification bar = `deployToPrism`.
+   - `docs/CONTRIBUTING.md` from EIF's; fold the useful links from `docs/modding_reference.md` into it and delete that file.
+   - Move `assets/` Modrinth images to `modrinth/assets/` to match.
+4. `CHANGELOG.md` entry for the release, written for players (new loaders/versions, what is not on 1.21.1 and why, world-upgrade note).
+
+## 8. Suggested PR sequence
+
+1. Phase 0 clean-up
+2. Phase 1 Stonecraft, 1.20.1-fabric only, package rename
+3. Phase 2 1.20.1-forge
+4. Phase 3a datagen (or conversion script) + `versions/data` split, still building only 1.20.1
+5. Phase 3b 1.21.1 Fabric + NeoForge, content gating, aliases
+6. Phase 4 CI/release/docs → tag `v1.5.0`
+
+Each PR must pass `./gradlew build` for every target defined at that point, and include a real-install test of the targets it touches.
+
+## 9. Open questions
+
+1. Targets: go with the recommended 1.20.1 + 1.21.1 matrix, or also ship 1.21.11/26.2 jars that only contain ID aliases?
+2. Datagen now (Phase 3a) or a one-off JSON conversion script?
+3. Package rename to `net.alternateearth.copperandtuffbackport`: fine to do now? (It doesn't affect worlds, only forks/addons, and none are known.)
+4. Add a config screen (Cloth Config / Mod Menu, EIF-style), or drop those dependencies for good?
