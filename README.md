@@ -7,6 +7,8 @@ Backports the copper and tuff blocks from Minecraft 1.21 (Tricky Trials) and the
 | Minecraft | Loaders           | Content                                                   |
 |-----------|-------------------|-----------------------------------------------------------|
 | 1.20.1    | Fabric, Forge     | Everything below                                          |
+| 1.20.2    | Fabric            | Everything below (the 1.20.1 Fabric jar)                  |
+| 1.20.3, 1.20.4 | Fabric       | Everything below                                          |
 | 1.21.1    | Fabric, NeoForge  | Copper Age content only (see [On 1.21.1](#on-1211))       |
 
 On Fabric, [Fabric API](https://modrinth.com/mod/fabric-api) is required.
@@ -139,12 +141,12 @@ test, and [AGENTS.md](AGENTS.md) for how the code is organized and its conventio
 
 ## Local Development
 
-This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Current targets: **1.20.1 Fabric**, **1.20.1 Forge**, **1.21.1 Fabric** and **1.21.1 NeoForge** (`1.20.1-fabric`, `1.20.1-forge`, `1.21.1-fabric`, `1.21.1-neoforge`). The source lives once under `src/`, with loader- and version-specific code in `/*? if fabric {*/ ... /*?}*/` and `/*? if <1.21 {*/ ... /*?}*/`-style Stonecutter blocks. Recipes, loot tables and tags are generated; see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Current targets: **1.20.1 Fabric** (also runs on 1.20.2), **1.20.1 Forge**, **1.20.3 Fabric** (also runs on 1.20.4), **1.21.1 Fabric** and **1.21.1 NeoForge** (`1.20.1-fabric`, `1.20.1-forge`, `1.20.3-fabric`, `1.21.1-fabric`, `1.21.1-neoforge`). Which extra Minecraft versions each jar claims is set in one table in `build.gradle.kts`. The source lives once under `src/`, with loader- and version-specific code in `/*? if fabric {*/ ... /*?}*/` and `/*? if <1.21 {*/ ... /*?}*/`-style Stonecutter blocks. Recipes, loot tables and tags are generated; see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ### Requirements
 
 - **JDK 21** on `JAVA_HOME` to run Gradle (the 1.21.1 targets also compile with it).
-- **JDK 17** installed as well: the 1.20.1 targets compile against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
+- **JDK 17** installed as well: the 1.20.x targets compile against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
 - No local Gradle install is needed; the wrapper downloads Gradle 9.6.1. On Linux, make it executable first: `chmod +x gradlew`.
 
 ### Building
@@ -155,6 +157,7 @@ This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + A
 ./gradlew :1.20.1-fabric:runClient      # dev client for one target
 ./gradlew :1.20.1-fabric:deployToPrism  # copy the jar into a Prism instance named "1.20.1-fabric"
 ./gradlew :1.20.1-forge:deployToPrism   # same for Forge (its runClient crashes in Forge's own bootstrap, so test here)
+./gradlew :1.20.3-fabric:deployToPrism  # 1.20.3 Fabric (the same jar covers 1.20.4)
 ./gradlew :1.21.1-neoforge:deployToPrism # 1.21.1 NeoForge
 ./gradlew :1.21.1-fabric:deployToPrism  # 1.21.1 Fabric (test in Prism; see Emerald Isle Flora's notes on its runClient)
 ```

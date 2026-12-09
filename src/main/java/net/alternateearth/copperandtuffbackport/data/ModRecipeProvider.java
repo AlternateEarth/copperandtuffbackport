@@ -11,7 +11,14 @@ import net.alternateearth.copperandtuffbackport.registry.ModTuffBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.data.server.recipe.CookingRecipeJsonBuilder;
+/*?}*/
+/*? if fabric && <1.20.2 {*/
 import net.minecraft.data.server.recipe.RecipeJsonProvider;
+/*?}*/
+/*? if fabric && >=1.20.2 && <1.21 {*/
+/*import net.minecraft.data.server.recipe.RecipeExporter;*/
+/*?}*/
+/*? if fabric && <1.21 {*/
 import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.SingleItemRecipeJsonBuilder;
@@ -22,7 +29,11 @@ import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
 
+/*?}*/
+/*? if fabric && <1.20.2 {*/
 import java.util.function.Consumer;
+/*?}*/
+/*? if fabric && <1.21 {*/
 
 // Every recipe, plus the recipe-book unlock advancement datagen writes alongside each one.
 // Output is checked in under versions/data/<minecraft version>/src/main/generated.
@@ -32,7 +43,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
+/*?}*/
+/*? if fabric && <1.20.2 {*/
     public void generate(Consumer<RecipeJsonProvider> exporter) {
+/*?}*/
+/*? if fabric && >=1.20.2 && <1.21 {*/
+/*    public void generate(RecipeExporter exporter) {*/
+/*?}*/
+/*? if fabric && <1.21 {*/
         generateTrickyTrialsBackports(exporter);
         generateCopperAgeBackports(exporter);
     }
@@ -42,7 +60,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     // Content vanilla added in 1.21: chiseled copper, grates, bulbs, doors, trapdoors, tuff, bolt trim.
+/*?}*/
+/*? if fabric && <1.20.2 {*/
     private static void generateTrickyTrialsBackports(Consumer<RecipeJsonProvider> exporter) {
+/*?}*/
+/*? if fabric && >=1.20.2 && <1.21 {*/
+/*    private static void generateTrickyTrialsBackports(RecipeExporter exporter) {*/
+/*?}*/
+/*? if fabric && <1.21 {*/
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModTrimItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE, 2)
                 .pattern("#S#")
                 .pattern("#C#")
@@ -695,7 +720,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     // Content vanilla added in 1.21.9 (Copper Age): lanterns, chains, bars, tools, armor, nuggets, torch.
+/*?}*/
+/*? if fabric && <1.20.2 {*/
     private static void generateCopperAgeBackports(Consumer<RecipeJsonProvider> exporter) {
+/*?}*/
+/*? if fabric && >=1.20.2 && <1.21 {*/
+/*    private static void generateCopperAgeBackports(RecipeExporter exporter) {*/
+/*?}*/
+/*? if fabric && <1.21 {*/
         ShapedRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModCopperItems.COPPER_AXE, 1)
                 .pattern("XX")
                 .pattern("X#")

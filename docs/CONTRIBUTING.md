@@ -81,6 +81,7 @@ NeoForge jars ship the data that the Fabric target generated.
 
    ```sh
    ./gradlew :1.20.1-fabric:runDatagen
+   ./gradlew :1.20.3-fabric:runDatagen
    ./gradlew :1.21.1-fabric:runDatagen
    ```
 
@@ -148,7 +149,7 @@ token and ID set shows what would be uploaded without uploading it.
 ## Before opening a PR
 
 - [ ] `./gradlew build` passes for **every** target, not just the one you worked on.
-- [ ] Both `runDatagen` runs leave `git status` clean (or their changes are committed).
+- [ ] All three `runDatagen` runs leave `git status` clean (or their changes are committed).
 - [ ] You deployed and launched a real instance (`deployToPrism`) for the targets your change
       affects, and checked it in game.
 - [ ] New content has translation keys, models/textures, loot table and tags, and is gated on

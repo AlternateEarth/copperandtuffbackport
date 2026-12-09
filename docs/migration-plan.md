@@ -149,6 +149,18 @@ Done:
 
 Verify: `./gradlew build` (all four targets) and a local dry-run `publishMods` pass. Real-install testing from Phases 2 and 3 is still outstanding.
 
+## 7a. After Phase 4 — 1.20.3 Fabric (also 1.20.2 and 1.20.4) — done
+
+The old repo had a separate `versions/1.20.3` branch: a Fabric build against 1.20.3, published for 1.20.3–1.20.6, and `main` published 1.20.1 for 1.20.1–1.20.2. That branch's changes are now a `1.20.3-fabric` target in the one source tree:
+- 1.20.3 swapped the door/trapdoor/torch constructor arguments. The door classes and a `waxedTrapdoor` helper split their constructor call into sibling `<1.20.3` / `>=1.20.3 && <1.21` blocks; the torch's existing `<1.21` / else pair became `<1.20.3` / else.
+- 1.20.3's experimental vanilla classes share names with ours (`OxidizableDoorBlock`, `GrateBlock`, `BulbBlock`, ...); `ModCopperBlocks` imports ours by name instead of the branch's fully-qualified names.
+- 1.20.2 changed datagen's recipe exporter type; `ModRecipeProvider` splits those five lines.
+- `versions/data/1.20.3` holds its own datagen output (1.20.3 recipes add `show_notification`; advancement criteria are written differently) and the bolt trim pattern.
+- Extra versions per jar: `build.gradle.kts`'s `supported` table sets `fabric.mod.json`'s `minecraft` range (`>=1.20.1 <1.20.3`, `>=1.20.3 <1.20.5`, `1.21.1`, replacing the old `~${minecraftVersion}`, which let the 1.20.1 jar load on 1.20.3+ and the 1.21.1 jar on 1.21.2+) and adds 1.20.2 / 1.20.4 to the Fabric jars' Modrinth versions. Checked with temporary 1.20.2 and 1.20.4 targets: the remapped jars' classes were identical to 1.20.1's / 1.20.3's apart from the datagen-only `ModRecipeProvider`, and the generated data matched (1.20.1 vs 1.20.2 only reorders advancement requirements; 1.20.3 vs 1.20.4 byte-identical).
+- Not claimed any more: 1.20.5 and 1.20.6. The old branch listed them, but 1.20.5 changed items, armor materials, horse armor and the loot APIs, so a 1.20.3 jar can't work there. A `1.20.6` target would need the 1.21-style APIs with the full content.
+
+Verify: `./gradlew build` (all five targets) and the three datagen runs pass; still to do, a real-install test of `1.20.3-fabric` on 1.20.3 and 1.20.4 (doors, trapdoors, torches especially) and of `1.20.1-fabric` on 1.20.2.
+
 ## 8. Suggested PR sequence
 
 1. Phase 0 clean-up

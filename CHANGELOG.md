@@ -12,6 +12,9 @@ Modrinth — write entries with players in mind, not as a commit log.
 
 - **Forge 1.20.1 support.** Everything in the mod (blocks, oxidation and waxing, tools,
   armor, loot, creative tabs) now works on Forge as well as Fabric.
+- **Minecraft 1.20.3 and 1.20.4 support (Fabric)**, with everything the 1.20.1 version has,
+  now released together with the other versions. The 1.20.1 Fabric version also works on
+  1.20.2.
 - **Minecraft 1.21.1 support, on Fabric and NeoForge.** 1.21 already has chiseled copper,
   copper grates, bulbs, doors and trapdoors, tuff variants and the bolt armor trim, so on
   1.21.1 the mod adds only the Copper Age content: copper lanterns, chains and bars, the

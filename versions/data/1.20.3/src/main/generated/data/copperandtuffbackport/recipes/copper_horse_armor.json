@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "copperandtuffbackport:copper_helmet"
+    },
+    "H": {
+      "item": "copperandtuffbackport:copper_leggings"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "X": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "  #",
+    "XWX",
+    "H H"
+  ],
+  "result": {
+    "item": "copperandtuffbackport:copper_horse_armor"
+  }
+}

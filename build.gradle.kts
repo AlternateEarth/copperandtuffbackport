@@ -12,6 +12,25 @@ java {
     withSourcesJar()
 }
 
+// What each target's jar runs on. A target also covers the next Minecraft versions when nothing
+// the mod uses changed between them: building against those versions gave identical classes
+// (apart from the datagen-only recipe provider) and identical generated data. Re-check that
+// before adding a version here. Only the Fabric jars claim the extra versions: Forge and NeoForge
+// builds are made for one Minecraft version each.
+//  - fabricRange: the "minecraft" dependency in fabric.mod.json.
+//  - extraVersions: also listed on Modrinth for the Fabric jar.
+data class Supported(val fabricRange: String, val extraVersions: List<String>, val vanillaHasTrickyTrialsContent: Boolean)
+val supported = when (mod.minecraftVersion) {
+    "1.20.1" -> Supported(">=1.20.1 <1.20.3", listOf("1.20.2"), false)
+    "1.20.3" -> Supported(">=1.20.3 <1.20.5", listOf("1.20.4"), false)
+    "1.21.1" -> Supported("1.21.1", emptyList(), true)
+    else -> error("No supported-versions entry for Minecraft ${mod.minecraftVersion} in build.gradle.kts")
+}
+
+modSettings {
+    variableReplacements.put("minecraftRange", supported.fabricRange)
+}
+
 // Data is split per Minecraft version, because recipe/advancement/loot-table/tag formats and
 // folder names changed at 1.21 (see docs/CONTRIBUTING.md):
 //  - versions/data/<mc>/src/main/generated: Fabric datagen output (./gradlew :<mc>-fabric:runDatagen),
@@ -43,7 +62,7 @@ tasks.named<ProcessResources>("processResources") {
 // variants and the bolt trim, so the code doesn't register this mod's copies there. Leave out their
 // blockstates, models and textures too. Their sounds stay: sounds.json lists them, and a sound file
 // missing from it would be logged at every resource load.
-val vanillaHasTrickyTrialsContent = mod.minecraftVersion != "1.20.1"
+val vanillaHasTrickyTrialsContent = supported.vanillaHasTrickyTrialsContent
 if (vanillaHasTrickyTrialsContent) {
     tasks.named<ProcessResources>("processResources") {
         listOf("chiseled_copper", "copper_door", "copper_trapdoor", "copper_grate", "copper_bulb", "tuff", "bolt").forEach { name ->
@@ -125,6 +144,7 @@ publishMods {
             // Only require fabric-api if this is a Fabric build.
             if (mod.isFabric) {
                 requires("fabric-api")
+                minecraftVersions.addAll(supported.extraVersions)
             }
         }
     }

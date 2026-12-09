@@ -11,18 +11,24 @@ A Minecraft mod that backports the copper and tuff blocks from 1.21 (Tricky Tria
 copper gear from 1.21.9 (the Copper Age) to older versions. It is built with
 [Stonecraft](https://stonecraft.meza.gg) (which wires [Stonecutter](https://stonecutter.kikugie.dev/)
 for multi-version and [Architectury Loom](https://docs.architectury.dev/) for multi-loader) to
-target 4 Minecraft-version × loader combinations from **one** copy of the source:
+target 5 Minecraft-version × loader combinations from **one** copy of the source:
 
 | Minecraft | Loaders          | Content                                         |
 |-----------|------------------|-------------------------------------------------|
 | 1.20.1    | Fabric, Forge    | Everything                                      |
+| 1.20.3    | Fabric           | Everything                                      |
 | 1.21.1    | Fabric, NeoForge | Copper Age content only (vanilla has the rest)  |
+
+The 1.20.1 Fabric jar also runs on 1.20.2 and the 1.20.3 one on 1.20.4: the `supported` table in
+`build.gradle.kts` sets each jar's `fabric.mod.json` range and extra Modrinth versions. Those
+pairs were checked by building against both versions (identical classes apart from the
+datagen-only recipe provider, identical generated data); re-check before claiming another one.
 
 Mod ID is `copperandtuffbackport` (never change it: it's in every existing world); the Java
 package root is `net.alternateearth.copperandtuffbackport`. Originally written by XanthianZ
 for Fabric 1.20.1; see README.md for the player-facing content list.
 
-Building needs JDK 21 to run Gradle, plus a JDK 17 the 1.20.1 targets compile against — see
+Building needs JDK 21 to run Gradle, plus a JDK 17 the 1.20.x targets compile against — see
 README.md's "Requirements".
 
 ## How this repo is actually structured (read this before touching anything)
@@ -86,7 +92,7 @@ versions/data/<mc>/src/main/generated/
                                 recipe advancements, block loot tables, tags). Checked in,
                                 never hand-edited, used by every loader of that version.
 versions/data/<mc>/src/main/resources/
-                                Hand-written per-version resources (1.20.1: the bolt trim
+                                Hand-written per-version resources (1.20.1 and 1.20.3: the bolt trim
                                 pattern; 1.21.1: the horse armor texture under the mod's
                                 namespace).
 versions/dependencies/<mc>.properties
@@ -158,11 +164,12 @@ constructor — there is no client package. Common code must never import
 ./gradlew build                          # every target
 ./gradlew :1.21.1-neoforge:build          # one target
 ./gradlew :1.20.1-fabric:runDatagen       # regenerate data, one Minecraft version at a time
+./gradlew :1.20.3-fabric:runDatagen
 ./gradlew :1.21.1-fabric:runDatagen
 ./gradlew :1.20.1-forge:deployToPrism     # copy the jar into a Prism instance named after the target
 ```
 
-There is no automated test suite. `./gradlew build` (all targets) plus both datagen runs
+There is no automated test suite. `./gradlew build` (all targets) plus all three datagen runs
 leaving `git status` clean is the minimum bar. **For anything touching registration,
 rendering or interaction, a real-install test with `deployToPrism` is the actual bar**, not
 `runClient` or a green build.
@@ -182,6 +189,14 @@ rendering or interaction, a real-install test with `deployToPrism` is the actual
   subclass already in the code.
 - Forge/NeoForge: lightning does not un-oxidize this mod's blocks (Fabric's registry handles
   it; the Forge/NeoForge event route has no hook for it). Known, accepted gap.
+- 1.20.3 swapped the door, trapdoor and torch constructor arguments (`BlockSetType`/particle
+  first) and added experimental vanilla classes named like ours (`OxidizableDoorBlock`,
+  `OxidizableTrapdoorBlock`, `GrateBlock`, `OxidizableGrateBlock`, `BulbBlock`,
+  `OxidizableBulbBlock`). The door classes split their `super(...)` call into sibling
+  `<1.20.3` / `>=1.20.3 && <1.21` blocks (not nested: the files are `<1.21` only), and
+  `ModCopperBlocks` imports our classes by name, since two wildcard imports are ambiguous there.
+- 1.20.2 changed the datagen recipe exporter type, so the `<1.21` copy of `ModRecipeProvider`
+  splits just those lines the same way.
 - Fabric 1.21.1 has no registry alias API, so `ModLegacyAliases` is NeoForge-only and a
   1.20.1 world opened on Fabric 1.21.1 loses this mod's 1.21-vanilla blocks.
 - Releases: Stonecraft passes the `DO_PUBLISH` env var straight to mod-publish-plugin's

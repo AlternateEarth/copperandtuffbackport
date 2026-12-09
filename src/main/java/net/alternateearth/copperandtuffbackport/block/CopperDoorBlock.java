@@ -11,7 +11,15 @@ import net.minecraft.world.WorldAccess;
 public class CopperDoorBlock extends DoorBlock {
 
     public CopperDoorBlock(AbstractBlock.Settings settings, BlockSetType type) {
+/*?}*/
+// 1.20.3 swapped the door/trapdoor constructor arguments.
+/*? if <1.20.3 {*/
         super(settings, type);
+/*?}*/
+/*? if >=1.20.3 && <1.21 {*/
+/*        super(type, settings);*/
+/*?}*/
+/*? if <1.21 {*/
     }
 
     @Override

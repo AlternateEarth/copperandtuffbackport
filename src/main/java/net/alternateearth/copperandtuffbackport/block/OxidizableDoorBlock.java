@@ -15,7 +15,15 @@ public class OxidizableDoorBlock extends DoorBlock implements ModOxidizable {
     private final OxidationLevel oxidationLevel;
 
     public OxidizableDoorBlock(BlockSetType type, Oxidizable.OxidationLevel oxidationLevel, Settings settings) {
+/*?}*/
+// 1.20.3 swapped the door/trapdoor constructor arguments.
+/*? if <1.20.3 {*/
         super(settings, type);
+/*?}*/
+/*? if >=1.20.3 && <1.21 {*/
+/*        super(type, settings);*/
+/*?}*/
+/*? if <1.21 {*/
         this.oxidationLevel = oxidationLevel;
     }
 

@@ -11,6 +11,16 @@ import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.sound.BlockSoundGroup;
 import net.alternateearth.copperandtuffbackport.block.*;
+// Vanilla has (experimental) classes with these names from 1.20.3, so name ours explicitly
+// rather than leave the two wildcard imports ambiguous.
+/*? if <1.21 {*/
+import net.alternateearth.copperandtuffbackport.block.BulbBlock;
+import net.alternateearth.copperandtuffbackport.block.GrateBlock;
+import net.alternateearth.copperandtuffbackport.block.OxidizableBulbBlock;
+import net.alternateearth.copperandtuffbackport.block.OxidizableDoorBlock;
+import net.alternateearth.copperandtuffbackport.block.OxidizableGrateBlock;
+import net.alternateearth.copperandtuffbackport.block.OxidizableTrapdoorBlock;
+/*?}*/
 
 import java.util.function.ToIntFunction;
 
@@ -41,13 +51,13 @@ public class ModCopperBlocks {
     public static final Block WAXED_WEATHERED_COPPER_DOOR = new CopperDoorBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_DOOR), ModBlockSetTypes.COPPER);
 
     public static final Block COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.UNAFFECTED, trapdoorSettings(COPPER_BLOCK.getDefaultMapColor()));
-    public static final Block WAXED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(COPPER_BLOCK.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block WAXED_COPPER_TRAPDOOR = waxedTrapdoor(COPPER_BLOCK.getDefaultMapColor());
     public static final Block EXPOSED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.EXPOSED, trapdoorSettings(EXPOSED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_EXPOSED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(EXPOSED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block WAXED_EXPOSED_COPPER_TRAPDOOR = waxedTrapdoor(EXPOSED_COPPER.getDefaultMapColor());
     public static final Block OXIDIZED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.OXIDIZED, trapdoorSettings(OXIDIZED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_OXIDIZED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(OXIDIZED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block WAXED_OXIDIZED_COPPER_TRAPDOOR = waxedTrapdoor(OXIDIZED_COPPER.getDefaultMapColor());
     public static final Block WEATHERED_COPPER_TRAPDOOR = new OxidizableTrapdoorBlock(ModBlockSetTypes.COPPER, Oxidizable.OxidationLevel.WEATHERED, trapdoorSettings(WEATHERED_COPPER.getDefaultMapColor()));
-    public static final Block WAXED_WEATHERED_COPPER_TRAPDOOR = new TrapdoorBlock(trapdoorSettings(WEATHERED_COPPER.getDefaultMapColor()), ModBlockSetTypes.COPPER);
+    public static final Block WAXED_WEATHERED_COPPER_TRAPDOOR = waxedTrapdoor(WEATHERED_COPPER.getDefaultMapColor());
 
     public static final Block COPPER_GRATE = new OxidizableGrateBlock(Oxidizable.OxidationLevel.UNAFFECTED, grateSettings(MapColor.ORANGE));
     public static final Block WAXED_COPPER_GRATE = new GrateBlock(grateSettings(MapColor.ORANGE));
@@ -95,7 +105,8 @@ public class ModCopperBlocks {
     public static final Block WEATHERED_COPPER_BARS = new OxidizableBarBlock(Oxidizable.OxidationLevel.WEATHERED, AbstractBlock.Settings.copy(COPPER_BARS).mapColor(WEATHERED_COPPER.getDefaultMapColor()));
     public static final Block WAXED_WEATHERED_COPPER_BARS = new PaneBlock(AbstractBlock.Settings.copy(WEATHERED_COPPER_BARS));
 
-    /*? if <1.21 {*/
+    // Torch constructors take the particle first from 1.20.3.
+    /*? if <1.20.3 {*/
     public static final Block COPPER_TORCH = new TorchBlock(AbstractBlock.Settings.copy(Blocks.TORCH).luminance(state -> COPPER_TORCH_LIGHT_LEVEL), ModParticles.COPPER_FLAME);
     public static final Block COPPER_WALL_TORCH = new WallTorchBlock(AbstractBlock.Settings.copy(COPPER_TORCH), ModParticles.COPPER_FLAME);
     /*?} else {*/
@@ -194,6 +205,18 @@ public class ModCopperBlocks {
 
     private static AbstractBlock.Settings trapdoorSettings(MapColor color) {
         return AbstractBlock.Settings.create().mapColor(color).strength(3.0F, 6.0F).requiresTool().nonOpaque().allowsSpawning(ModCopperBlocks::never);
+    }
+
+    private static Block waxedTrapdoor(MapColor color) {
+/*?}*/
+// 1.20.3 swapped the door/trapdoor constructor arguments.
+/*? if <1.20.3 {*/
+        return new TrapdoorBlock(trapdoorSettings(color), ModBlockSetTypes.COPPER);
+/*?}*/
+/*? if >=1.20.3 && <1.21 {*/
+/*        return new TrapdoorBlock(ModBlockSetTypes.COPPER, trapdoorSettings(color));*/
+/*?}*/
+/*? if <1.21 {*/
     }
 
     private static AbstractBlock.Settings bulbSettings(MapColor color, int litLightLevel) {
