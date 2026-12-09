@@ -24,9 +24,9 @@ jobs:
         shell: bash
         run: |
           TAG_VERSION="${GITHUB_REF_NAME#v}"
-          PROJECT_VERSION="$(grep '^mod_version=' gradle.properties | cut -d'=' -f2)"
+          PROJECT_VERSION="$(grep '^mod.version=' gradle.properties | cut -d'=' -f2)"
           if [ "$TAG_VERSION" != "$PROJECT_VERSION" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME (version $TAG_VERSION) doesn't match mod_version=$PROJECT_VERSION in gradle.properties"
+            echo "::error::Tag $GITHUB_REF_NAME (version $TAG_VERSION) doesn't match mod.version=$PROJECT_VERSION in gradle.properties"
             exit 1
           fi
 
@@ -39,7 +39,8 @@ jobs:
       - name: Publish Build Artifacts to GitHub Release and Modrinth
         uses: Kir-Antipov/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
         with:
-          files: build/libs/!(*-@(dev|sources|javadoc)).jar
+          # Interim until the Phase 4 switch to Stonecraft's publishMods (see docs/migration-plan.md).
+          files: versions/1.20.1-fabric/build/libs/!(*-@(dev|sources|javadoc)).jar
           name: "${{ github.ref_name }} (release) for Fabric 1.20.1"
           version: ${{ github.ref_name }}
           version-type: release

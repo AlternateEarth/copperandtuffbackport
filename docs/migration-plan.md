@@ -47,7 +47,7 @@ later is a one-line change.
 
 **Mod ID stays `copperandtuffbackport`.** Changing it would delete every placed block in existing worlds.
 
-## 3. Phase 0 — Clean-up on the current single-target build (one small PR)
+## 3. Phase 0 — Clean-up on the current single-target build (one small PR) — DONE
 
 Low risk, makes later diffs smaller:
 
@@ -61,7 +61,7 @@ Low risk, makes later diffs smaller:
 
 Verify: `./gradlew build` green; jar loads in a 1.20.1 Fabric instance.
 
-## 4. Phase 1 — Move to Stonecraft/Stonecutter with a single target (1.20.1-fabric)
+## 4. Phase 1 — Move to Stonecraft/Stonecutter with a single target (1.20.1-fabric) — DONE, real-install test pending
 
 Goal: same jar as today, new build system. No new loaders or versions yet.
 
@@ -71,14 +71,20 @@ Goal: same jar as today, new build system. No new loaders or versions yet.
    ```
    mod.id=copperandtuffbackport
    mod.name=Copper and Tuff Backport
-   mod.version=1.5.0
+   mod.version=1.4.0
    mod.group=net.alternateearth
    mod.description=Backport of 1.21 Copper & Tuff features
    ```
    plus EIF's `systemProp` network-retry settings.
 3. Create `versions/dependencies/1.20.1.properties` by copying EIF's (same Fabric Loader 0.19.3, Fabric API 0.92.9+1.20.1, Yarn 1.20.1+build.10, Forge 1.20.1-47.4.10).
-4. Move the package `xanthian.copperandtuffbackport` → `net.alternateearth.copperandtuffbackport`; rename `Initialise`/`ClientInit` to `CopperAndTuffBackport`/`CopperAndTuffBackportClient`; update `fabric.mod.json` entrypoints. Rename the `util` grab-bag to EIF's packages: `registry/` (blocks, items, sounds, particles, block set types, item groups), `util/` (oxidation, loot).
+4. Move the package `xanthian.copperandtuffbackport` → `net.alternateearth.copperandtuffbackport`; rename `Initialise`/`ClientInit` to `CopperAndTuffBackport`/`CopperAndTuffBackportClient`; update `fabric.mod.json` entrypoints. Resulting layout:
+   - `registry/`: `ModCopperBlocks`, `ModTuffBlocks`, `ModCopperItems`, `ModTrimItems`, `ModParticles`, `ModSounds`, `ModBlockSetTypes`, `ModItemGroup`
+   - `block/`: the custom block classes (bulb, grate, door, trapdoor, lantern, chain, bars)
+   - `item/`: `ModCopperArmorMaterial`, `ModCopperToolMaterial`
+   - `util/`: `ModOxidation` (was `ModRegistries`), `ModLootSpawn`
 5. Template `fabric.mod.json` with `${version}`/`${minecraft_version}`-style tokens as Stonecraft expects (copy EIF's file shape).
+
+Notes from doing it: the jar is now named `copperandtuffbackport-fabric-<version>+mc1.20.1.jar` under `versions/1.20.1-fabric/build/libs/`, so the CI upload path and the release workflow's file glob and `mod.version` check were updated in the same PR. Building needs a JDK 17 install alongside JDK 21 (GitHub's Ubuntu runners have both).
 
 Verify: `./gradlew :1.20.1-fabric:build`; diff the new jar's contents against the Phase 0 jar (only package names should differ); `deployToPrism` into a 1.20.1-fabric instance and load an existing world: all blocks must still be present.
 
@@ -116,7 +122,7 @@ Verify: `./gradlew build` (both targets); real-install test in a 1.20.1-forge Pr
    - `versions/data/1.20.1/…`: today's `recipes/`, `advancements/`, `loot_tables/`, `tags/blocks|items` files.
    - `versions/data/1.21.1-plus/…`: singular folder names (`recipe/`, `advancement/`, `loot_table/`, `tags/block|item`), recipe results `"item"` → `"id"`, convention tag `c:copper_nuggets` → `c:nuggets/copper`.
    - Wire both in `build.gradle.kts` exactly like EIF's `recipeGeneratedResources`/`lootTableResources`/`tagResources`.
-   - ~400 JSON files would have to be converted by hand. Better: add Fabric datagen (`CopperAndTuffBackportDataGenerator` with recipe, loot table, tag and advancement providers). It generates both format groups, and the CI `verify-datagen` step from EIF then keeps them honest. If that is too much for this phase, write a one-off conversion script and add datagen later.
+   - Decided: add Fabric datagen (`CopperAndTuffBackportDataGenerator` with recipe, loot table, tag and advancement providers) rather than converting ~400 JSON files by hand. It generates both format groups, and the CI `verify-datagen` step from EIF then keeps them honest.
 5. NeoForge specifics: `META-INF/neoforge.mods.toml`; oxidation/waxing through the `neoforge:oxidizables` / `neoforge:waxables` data maps (verify they exist in 21.1.248) instead of the Forge events; `neoforge:add_table` loot modifiers.
 6. **World upgrade path.** A 1.20.1 world with `copperandtuffbackport:copper_bulb` etc. opened on 1.21.1 would lose those blocks. Register registry aliases from the mod IDs to the vanilla IDs (`minecraft:copper_bulb`, `minecraft:tuff_bricks`, …) on `>=1.21`. Confirm the alias API on each loader before relying on it. Call it out in the changelog either way.
 
@@ -139,14 +145,18 @@ Verify: full `./gradlew build`; real-install on 1.21.1-neoforge (and 1.21.1-fabr
 1. Phase 0 clean-up
 2. Phase 1 Stonecraft, 1.20.1-fabric only, package rename
 3. Phase 2 1.20.1-forge
-4. Phase 3a datagen (or conversion script) + `versions/data` split, still building only 1.20.1
+4. Phase 3a datagen + `versions/data` split, still building only 1.20.1
 5. Phase 3b 1.21.1 Fabric + NeoForge, content gating, aliases
 6. Phase 4 CI/release/docs → tag `v1.5.0`
 
 Each PR must pass `./gradlew build` for every target defined at that point, and include a real-install test of the targets it touches.
 
-## 9. Open questions
+## 9. Decisions and open questions
 
-1. Datagen now (Phase 3a) or a one-off JSON conversion script?
-2. Package rename to `net.alternateearth.copperandtuffbackport`: fine to do now? (It doesn't affect worlds, only forks/addons, and none are known.)
-3. Add a config screen (Cloth Config / Mod Menu, EIF-style)? Phase 0 removed the unused dependencies; re-add them only if a config screen is wanted.
+Decided:
+- Targets: 1.20.1 (Fabric, Forge) and 1.21.1 (Fabric, NeoForge).
+- Package rename to `net.alternateearth.copperandtuffbackport`: yes (done in Phase 1).
+- 1.21 data files: generate them with Fabric datagen (Phase 3a), not a one-off conversion script.
+
+Open:
+1. Add a config screen (Cloth Config / Mod Menu, EIF-style)? Phase 0 removed the unused dependencies; re-add them only if a config screen is wanted.

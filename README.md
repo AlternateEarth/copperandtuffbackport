@@ -130,14 +130,29 @@ XanthianZ if you want to take over this repository, please contact me.
 
 ## Local Development
 
-### Linux
+This mod is built with [Stonecraft](https://stonecraft.meza.gg) (Stonecutter + Architectury Loom), the same setup as Emerald Isle Flora, so more Minecraft versions and loaders can be built from this one codebase. Right now the only target is **1.20.1 Fabric**.
 
-- grant execute to .gradlew `chmod +x gradlew`
+### Requirements
+
+- **JDK 21** on `JAVA_HOME` to run Gradle.
+- **JDK 17** installed as well: the 1.20.1 target compiles against a Java 17 toolchain, which Gradle finds automatically in the usual install locations.
+- No local Gradle install is needed; the wrapper downloads Gradle 9.6.1. On Linux, make it executable first: `chmod +x gradlew`.
+
+### Building
+
+```bash
+./gradlew build                        # every target
+./gradlew :1.20.1-fabric:build          # one target
+./gradlew :1.20.1-fabric:runClient      # dev client for one target
+./gradlew :1.20.1-fabric:deployToPrism  # copy the jar into a Prism instance named "1.20.1-fabric"
+```
+
+Built jars land in `versions/<target>/build/libs/`. Edit only `src/` - everything under `versions/<target>/` is generated.
 
 ## Updating the mod
 
 When an update is made to the mod, the following needs to be done to bump the version:
 
-- Update `mod_version` in `gradle.properties`.
+- Update `mod.version` in `gradle.properties`.
 - Add a `## [<version>] - <date>` section to `CHANGELOG.md`, written for players.
-- Tag the release commit `v<version>`. The tag must match `mod_version`, or the release workflow fails.
+- Tag the release commit `v<version>`. The tag must match `mod.version`, or the release workflow fails.
