@@ -17,14 +17,6 @@ repositories {
 	// from automatically. See
 	// https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
-	maven {
-		name = "TerraformersMC" // Mod Menu
-		url = "https://maven.terraformersmc.com/"
-	}
-	maven {
-		name = "Shedaniel" // Cloth Config
-		url = "https://maven.shedaniel.me/"
-	}
 }
 
 dependencies {
@@ -37,17 +29,6 @@ dependencies {
 
 	// Fabric API.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-
-	// Cloth Config powers our in-game config screen. It's a real dependency (not
-	// optional) since it's what the sample config option's GUI is built from.
-	modImplementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
-
-	// Mod Menu is an optional/soft dependency: the mod works completely fine without
-	// it installed. modCompileOnly + modLocalRuntime lets us compile against and test
-	// the ModMenu integration in the dev environment (`./gradlew runClient`) without
-	// forcing every player to install Mod Menu just to use this mod.
-	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-	modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

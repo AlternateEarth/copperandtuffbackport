@@ -4,7 +4,11 @@ inputs:
   java-version:
     description: 'JDK version to build with'
     required: false
-    default: '17'
+    default: '21'
+  verify-datagen:
+    description: 'Also run datagen and fail if it differs from what is committed'
+    required: false
+    default: 'false'
 runs:
   using: 'composite'
   steps:
@@ -27,3 +31,11 @@ runs:
     - name: Build With Gradle
       shell: bash
       run: ./gradlew build
+
+    - name: Verify generated data is up to date
+      # Placeholder: this mod has no datagen yet, so there is nothing to verify. The input
+      # exists so the workflows that already pass verify-datagen: true use a declared input.
+      # Datagen arrives with the 1.21.1 migration (see docs/migration-plan.md, Phase 3a).
+      if: inputs.verify-datagen == 'true'
+      shell: bash
+      run: echo "No datagen configured yet - skipping."

@@ -20,7 +20,7 @@ Reference repo: `AlternateEarth/emerald-isle-flora` (EIF), as of its current `ma
 | Dev tasks | none | `deployToPrism`, per-target `runClient`/`runServer`/`runDatagen` |
 | Unused deps | Cloth Config + Mod Menu in `build.gradle`, but no config code and not declared in `fabric.mod.json` | Used for a real config screen |
 
-## 2. The decision to make first: which targets make sense for a *backport*
+## 2. Targets (decided: 1.20.1 and 1.21.1)
 
 This mod backports content that vanilla now ships. Matching EIF's matrix row for row means
 shipping blocks that duplicate vanilla ones:
@@ -33,7 +33,7 @@ shipping blocks that duplicate vanilla ones:
 | Copper lantern, chain, bars (all stages) | 1.21.9 (Copper Age) | **Yes** | No |
 | Copper armor, tools, nugget, horse armor, torch | 1.21.9 | **Yes** | No |
 
-**Recommendation:** adopt EIF's tooling, layout and standards in full, but ship this matrix:
+**Decision:** adopt EIF's tooling, layout and standards in full, but ship this matrix:
 
 | Minecraft | Loaders | Content |
 |---|---|---|
@@ -43,8 +43,7 @@ shipping blocks that duplicate vanilla ones:
 | 26.2 | — | Not shipped: vanilla already has every item |
 
 The Stonecutter `settings.gradle.kts` is written the same way as EIF's, so adding a row
-later is a one-line change. If you want literally the same four versions, the 1.21.11 and
-26.2 jars would only contain the ID aliases in step 6.4; that is possible but has no player-facing content.
+later is a one-line change.
 
 **Mod ID stays `copperandtuffbackport`.** Changing it would delete every placed block in existing worlds.
 
@@ -57,7 +56,7 @@ Low risk, makes later diffs smaller:
 3. Remove the unused Cloth Config and Mod Menu dependencies and repositories (no config code uses them). Re-add only if a config screen is wanted.
 4. `.github/actions/build-mod/action.yml`: default Java 21; add the `verify-datagen` input (no-op for now) so the workflows stop passing an undeclared input.
 5. `fabric.mod.json`: dependency id `fabric` → `fabric-api`; tighten `fabricloader`.
-6. Replace `.gitignore` with EIF's (adds `.agents/`, `run/`, generated `.cache` dirs; drops unrelated `*.jar` noise rules).
+6. Replace `.gitignore` with EIF's (adds `.agents/`, `run/`, generated `.cache` dirs; drops unrelated `*.jar` noise rules). This plan lives in `docs/` so it stays tracked.
 7. Add `CHANGELOG.md` (Keep a Changelog, same header text as EIF) with a `## [1.4.0]` entry, and `.github/pull_request_template.md` (checklist naming this repo's targets).
 
 Verify: `./gradlew build` green; jar loads in a 1.20.1 Fabric instance.
@@ -148,7 +147,6 @@ Each PR must pass `./gradlew build` for every target defined at that point, and 
 
 ## 9. Open questions
 
-1. Targets: go with the recommended 1.20.1 + 1.21.1 matrix, or also ship 1.21.11/26.2 jars that only contain ID aliases?
-2. Datagen now (Phase 3a) or a one-off JSON conversion script?
-3. Package rename to `net.alternateearth.copperandtuffbackport`: fine to do now? (It doesn't affect worlds, only forks/addons, and none are known.)
-4. Add a config screen (Cloth Config / Mod Menu, EIF-style), or drop those dependencies for good?
+1. Datagen now (Phase 3a) or a one-off JSON conversion script?
+2. Package rename to `net.alternateearth.copperandtuffbackport`: fine to do now? (It doesn't affect worlds, only forks/addons, and none are known.)
+3. Add a config screen (Cloth Config / Mod Menu, EIF-style)? Phase 0 removed the unused dependencies; re-add them only if a config screen is wanted.

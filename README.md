@@ -138,9 +138,6 @@ XanthianZ if you want to take over this repository, please contact me.
 
 When an update is made to the mod, the following needs to be done to bump the version:
 
-- Update any version numbers that need to be updated
-  - in `gradle.properties`
-    - `mod_version`
-  - in `.github/workflows/build.yml`
-    - `env.VERSION`
-    - `env.RELEASE_NAME`
+- Update `mod_version` in `gradle.properties`.
+- Add a `## [<version>] - <date>` section to `CHANGELOG.md`, written for players.
+- Tag the release commit `v<version>`. The tag must match `mod_version`, or the release workflow fails.
